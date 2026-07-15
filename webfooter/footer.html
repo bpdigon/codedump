@@ -1,0 +1,71 @@
+<!-- Over I.T. LLC — minimally invasive site footer.
+     Drop this snippet anywhere before the closing </body> tag. -->
+<div class="overit-footer">
+  <a class="overit-footer__link" href="https://overitusa.com" target="_blank" rel="noopener noreferrer">
+    <span class="overit-footer__name">Over I.T. LLC</span>
+    <span class="overit-footer__url">overitusa.com</span>
+  </a>
+</div>
+
+<style>
+  .overit-footer {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 9999;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1;
+    pointer-events: none; /* the badge itself never blocks clicks... */
+  }
+
+  .overit-footer__link {
+    pointer-events: auto; /* ...only the small pill is interactive */
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(20, 20, 20, 0.55);
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0.6;
+    transition: opacity 0.2s ease, background 0.2s ease;
+  }
+
+  .overit-footer__url {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    transition: max-width 0.25s ease, opacity 0.25s ease, margin-left 0.25s ease;
+  }
+
+  .overit-footer__link:hover,
+  .overit-footer__link:focus-visible {
+    opacity: 1;
+    background: rgba(20, 20, 20, 0.85);
+  }
+
+  .overit-footer__link:hover .overit-footer__url,
+  .overit-footer__link:focus-visible .overit-footer__url {
+    max-width: 120px;
+    opacity: 1;
+    margin-left: 8px;
+    text-decoration: underline;
+  }
+
+  @media (prefers-color-scheme: light) {
+    .overit-footer__link {
+      background: rgba(255, 255, 255, 0.7);
+      color: rgba(30, 30, 30, 0.85);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    }
+    .overit-footer__link:hover,
+    .overit-footer__link:focus-visible {
+      background: rgba(255, 255, 255, 0.95);
+    }
+  }
+</style>
