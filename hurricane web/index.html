@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hurricane Lab — Interactive Cyclone Simulator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="realistic">
+
+  <canvas id="storm"></canvas>
+
+  <!-- Radar-theme chrome (only visible in radar theme) -->
+  <div id="radar-chrome" aria-hidden="true">
+    <div class="radar-scanline"></div>
+  </div>
+
+  <header id="titlebar">
+    <h1 id="app-title">HURRICANE LAB</h1>
+    <p id="app-sub">interactive cyclone simulator</p>
+  </header>
+
+  <!-- Live storm telemetry -->
+  <aside id="telemetry">
+    <div class="tele-row">
+      <span class="tele-label">STORM</span>
+      <span class="tele-value" id="tele-name">DELILAH</span>
+    </div>
+    <div class="tele-row">
+      <span class="tele-label">CATEGORY</span>
+      <span class="tele-value" id="tele-cat">3</span>
+    </div>
+    <div class="tele-row">
+      <span class="tele-label">MAX WIND</span>
+      <span class="tele-value"><span id="tele-wind">121</span> mph</span>
+    </div>
+    <div class="tele-row">
+      <span class="tele-label">PRESSURE</span>
+      <span class="tele-value"><span id="tele-pressure">958</span> mb</span>
+    </div>
+    <div class="tele-row">
+      <span class="tele-label">EYE DIAM</span>
+      <span class="tele-value"><span id="tele-eye">24</span> mi</span>
+    </div>
+    <div class="tele-row">
+      <span class="tele-label">MOVEMENT</span>
+      <span class="tele-value" id="tele-move">WNW 12 mph</span>
+    </div>
+  </aside>
+
+  <!-- Control panel -->
+  <section id="controls" class="open">
+    <button id="panel-toggle" aria-label="Toggle control panel">
+      <span class="chev"></span>
+    </button>
+
+    <div class="panel-inner">
+      <div class="control-group">
+        <div class="group-title">Theme</div>
+        <div id="theme-picker">
+          <button class="theme-btn active" data-theme="realistic">
+            <span class="swatch sw-realistic"></span>Realistic
+          </button>
+          <button class="theme-btn" data-theme="neon">
+            <span class="swatch sw-neon"></span>Neon Void
+          </button>
+          <button class="theme-btn" data-theme="radar">
+            <span class="swatch sw-radar"></span>Doppler Radar
+          </button>
+          <button class="theme-btn" data-theme="infrared">
+            <span class="swatch sw-infrared"></span>Infrared Sat
+          </button>
+          <button class="theme-btn" data-theme="ink">
+            <span class="swatch sw-ink"></span>Mariner's Chart
+          </button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="group-title">Storm Parameters</div>
+
+        <label class="slider-row" for="ctl-size">
+          <span class="slider-label">Size</span>
+          <input type="range" id="ctl-size" min="30" max="150" value="90" step="1">
+          <span class="slider-val" id="val-size">90%</span>
+        </label>
+
+        <label class="slider-row" for="ctl-speed">
+          <span class="slider-label">Rotation</span>
+          <input type="range" id="ctl-speed" min="10" max="300" value="100" step="5">
+          <span class="slider-val" id="val-speed">1.0×</span>
+        </label>
+
+        <label class="slider-row" for="ctl-intensity">
+          <span class="slider-label">Intensity</span>
+          <input type="range" id="ctl-intensity" min="1" max="5" value="3" step="1">
+          <span class="slider-val" id="val-intensity">Cat 3</span>
+        </label>
+      </div>
+
+      <div class="control-group">
+        <div class="group-title">Playback</div>
+        <div class="btn-row">
+          <button id="ctl-pause" class="action-btn">Pause</button>
+          <button id="ctl-reset" class="action-btn">Reset</button>
+        </div>
+      </div>
+
+      <div class="cat-scale" id="cat-scale">
+        <span data-cat="1">1</span><span data-cat="2">2</span><span data-cat="3" class="lit">3</span><span data-cat="4">4</span><span data-cat="5">5</span>
+      </div>
+      <div class="cat-caption" id="cat-caption">Cat 3 — Devastating damage will occur</div>
+    </div>
+  </section>
+
+  <script src="hurricane.js"></script>
+</body>
+</html>
