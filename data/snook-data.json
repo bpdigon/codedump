@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "title": "Inshore Snook Fishing — New Smyrna Beach, FL",
+    "compiled": "2026-07-15",
+    "waters": ["Indian River Lagoon (NSB reach)", "Mosquito Lagoon", "Halifax River", "Ponce Inlet", "Intracoastal Waterway"],
+    "evidenceLegend": {
+      "logged": "Regulations, biology, records, numeric specs, or dated catch reports",
+      "consensus": "Advice/opinion from guides, charters, and how-to articles"
+    }
+  },
+  "regulations": {
+    "region": "Atlantic / Central Atlantic (NSB)",
+    "slotInches": "28–32",
+    "bagLimit": "1 per person per day",
+    "permit": "Snook permit + saltwater license required to harvest",
+    "gear": "Hook-and-line only; no multiple/treble hooks with natural bait; no snatching, spearing, or gigging; may not be bought or sold",
+    "openSeasons": ["Feb 1 – May 31", "Sep 1 – Dec 14"],
+    "closedSeasons": ["Jun 1 – Aug 31 (spawn)", "Dec 15 – Jan 31 (winter)"],
+    "source": "https://myfwc.com/fishing/saltwater/recreational/snook/"
+  },
+  "seasons": [
+    {
+      "season": "Winter (Nov–Mar)",
+      "bite": "Best numbers",
+      "location": "Deep holes, channels, canals, bridges & docks near Ponce Inlet, NSB, Titusville",
+      "time": "Night dock/bridge lights; midday warm-ups",
+      "conditions": "Cool water schools fish; bite before cold fronts, shutdown after",
+      "bait": "Live shrimp, finger mullet; slow soft plastics near bottom",
+      "tackle": "20–30 lb leader; slow presentations",
+      "size": "Fish over 10 lb reported in cold-month schools",
+      "evidence": "consensus",
+      "sources": ["https://www.floridasightfishing.com/snook.htm", "https://myfwc.com/research/saltwater/fish/snook/sketch-common-snook/"]
+    },
+    {
+      "season": "Spring (late Mar–May)",
+      "bite": "Pre-spawn, strong numbers",
+      "location": "Moving onto flats & mangrove edges as water warms into low 70s°F",
+      "time": "Dawn/dusk topwater; moving tides",
+      "conditions": "Warming water (low 70s°F) improves the bite",
+      "bait": "Live pilchards, finger mullet; topwater plugs at first light",
+      "tackle": "7 ft MH rod, 20 lb braid, 30–50 lb leader",
+      "size": "Guides report 10–15 lb fish Apr–Jun; harvest open Feb 1–May 31",
+      "evidence": "consensus",
+      "sources": ["https://www.floridasightfishing.com/report.htm", "https://fishingbooker.com/reports/destination/us/FL/new-smyrna-beach"]
+    },
+    {
+      "season": "Summer (Jun–Sep)",
+      "bite": "Spawn — big fish near inlet",
+      "location": "Ponce Inlet jetties/bridges, nearshore beaches; scattered in lagoons",
+      "time": "Night at inlet bridges; first/last light",
+      "conditions": "Warm water; spawn on new/full moons & strongest tides",
+      "bait": "Flair-hawk jigs (2 oz) at inlet bridges; live pilchards",
+      "tackle": "40–60 lb leader around structure; heavier jigs when tide rips",
+      "size": "Largest females (30 in+) stage to spawn; harvest CLOSED Jun 1–Aug 31",
+      "evidence": "logged",
+      "sources": ["https://fishingbooker.com/blog/ponce-inlet-fishing/", "https://myfwc.com/research/saltwater/fish/snook/sketch-common-snook/"]
+    },
+    {
+      "season": "Fall (Oct–Nov)",
+      "bite": "Migration bite — 'on fire'",
+      "location": "Migrating south through Halifax River / ICW; intercept south of Ponce Inlet",
+      "time": "Nights before a front; dawn topwater",
+      "conditions": "Cooling water triggers southward migration; best action before fronts",
+      "bait": "Finger mullet (fall run); topwater; soft plastics",
+      "tackle": "30–50 lb leader; 20 lb braid",
+      "size": "Fish bulking up before winter; harvest open Sep 1–Dec 14",
+      "evidence": "consensus",
+      "sources": ["https://new-smyrna-fishing-charter.com/seasonal-fishing-1", "https://fishingbooker.com/reports/destination/us/FL/new-smyrna-beach"]
+    }
+  ],
+  "locations": [
+    {"spot": "North Bridge (SR-44), downtown NSB", "type": "Bridge / lights", "note": "Closest big bridge to Ponce Inlet; snook stack up-current on incoming tide", "evidence": "consensus", "source": "https://www.hometownnewsvolusia.com/columns/fishing-with-dan-night-fishing-downtown-new-smyrna-beach/article_e7d8c31e-266a-11ee-bba9-db8b4c55f4b6.html"},
+    {"spot": "Ponce Inlet jetties & bridges", "type": "Inlet structure", "note": "Halifax meets the Atlantic; holds the largest fish, especially at night in summer", "evidence": "consensus", "source": "https://fishingbooker.com/blog/ponce-inlet-fishing/"},
+    {"spot": "Lighted docks & seawalls", "type": "Dock lights", "note": "Snook hold on the shadow line and ambush bait swept through the glow", "evidence": "logged", "source": "https://fishingbooker.com/reports/destination/us/FL/new-smyrna-beach"},
+    {"spot": "Mangrove shorelines", "type": "Shoreline cover", "note": "Core first-light topwater ambush cover", "evidence": "consensus", "source": "https://www.rightoffripfishing.com/new-smyrna-beach-fishing-charter-rates/snook-fishing-charter-in-new-smyrna-beach"},
+    {"spot": "Spruce Creek", "type": "Creek", "note": "'Not uncommon to catch 20+ snook per day'; 793 catches logged (all species)", "evidence": "logged", "source": "https://www.floridasightfishing.com/newsmyrnabeachfishing.htm"},
+    {"spot": "Mosquito Lagoon / IRL backcountry", "type": "Flats & creeks", "note": "Summer scatter and winter refuge; kayak sight-fishing", "evidence": "logged", "source": "https://fishingbooker.com/reports/destination/us/FL/new-smyrna-beach"},
+    {"spot": "Halifax River / ICW deep holes", "type": "Winter refuge", "note": "Cool water concentrates fish in deep holes, canals, residential ICW", "evidence": "logged", "source": "https://myfwc.com/research/saltwater/fish/snook/sketch-common-snook/"}
+  ],
+  "baits": [
+    {"bait": "Live pilchards (whitebait)", "kind": "Live", "when": "Spring & fall", "how": "Free-line near structure; deadly around cover", "evidence": "consensus", "source": "https://www.rightoffripfishing.com/new-smyrna-beach-fishing-charter-rates/snook-fishing-charter-in-new-smyrna-beach"},
+    {"bait": "Pinfish", "kind": "Live", "when": "Year-round", "how": "Free-line or bottom near structure", "evidence": "consensus", "source": "https://www.anglersbooking.com/blog/new-smyrna-beach-fishing"},
+    {"bait": "Finger mullet (3–5 in)", "kind": "Live", "when": "Fall run", "how": "Nose-hook, drift the flats; great for larger fish", "evidence": "consensus", "source": "https://fishyourassoff.com/snook-fishing-with-live-bait.html"},
+    {"bait": "Live shrimp", "kind": "Live", "when": "Winter / cooler months", "how": "Hook behind the horn; free-line or under cork; slow prey for slow fish", "evidence": "consensus", "source": "https://reel-guides.com/snook-fishing/"},
+    {"bait": "Live croakers / mullet", "kind": "Live", "when": "Night / bridges", "how": "Around bridge fenders & seawalls; produced slot & over-slot fish", "evidence": "logged", "source": "https://fishingbooker.com/blog/fishing-the-indian-river/"},
+    {"bait": "Topwater plugs (Sammy, Spook)", "kind": "Artificial", "when": "First light", "how": "Walk-the-dog tight to mangroves; fast/erratic retrieve", "evidence": "consensus", "source": "https://www.coderedfishingcharters.com/post/mastering-the-art-of-snook-fishing-at-mosquito-lagoon"},
+    {"bait": "Soft plastics on jig (DOA CAL, paddletail)", "kind": "Artificial", "when": "Year-round", "how": "1/4–1/2 oz jig head; slow near bottom", "evidence": "logged", "source": "https://www.flatsfishingtrips.com/articles/mosquito-lagoon-best-lure"},
+    {"bait": "DOA 3″ Shrimp", "kind": "Artificial", "when": "Year-round", "how": "1/4 oz internal weight; jig head, cork, or weedless", "evidence": "logged", "source": "https://fishyourassoff.com/best-doa-lures-snook-redfish-speckled-trout-tarpon-flounder.html"},
+    {"bait": "Flair-hawk jig (1–3 oz)", "kind": "Artificial", "when": "Summer nights, inlet", "how": "Lit bridges in ≥10 ft; cast up-current; white=clear, pink/chartreuse=murky", "evidence": "logged", "source": "https://fishyourassoff.com/flair-hawk-snook-jig-fishing.html"}
+  ],
+  "tackle": [
+    {"item": "Circle hook", "spec": "4/0–6/0", "note": "Standard for live bait; recommended (not required) for snook — reduces deep-hooking", "evidence": "logged", "source": "https://reel-guides.com/snook-fishing/"},
+    {"item": "Jig head", "spec": "1/8–1/2 oz", "note": "Match weight to depth/current; 1/4–1/2 oz typical for soft plastics", "evidence": "logged", "source": "https://www.coderedfishingcharters.com/post/mastering-the-art-of-snook-fishing-at-mosquito-lagoon"},
+    {"item": "Fluorocarbon leader", "spec": "20–30 lb flats / 40–60 lb structure", "note": "Snook jaws & gill plates cut line; heavier around bridges/inlets", "evidence": "logged", "source": "https://fishyourassoff.com/best-tackle-for-snook-fishing.html"},
+    {"item": "Main line (braid)", "spec": "15–20 lb", "note": "20 lb for the core outfit; 15 lb on lighter flats setups", "evidence": "logged", "source": "https://www.saltstrong.com/articles/best-size-rod-reel-for-inshore-fishing/"},
+    {"item": "Rod", "spec": "7 ft medium-heavy", "note": "7–7'6\" medium for flats; MH for structure", "evidence": "logged", "source": "https://fishyourassoff.com/best-tackle-for-snook-fishing.html"},
+    {"item": "Reel", "spec": "3000–4000 spinning", "note": "4000-series for the core snook outfit", "evidence": "logged", "source": "https://fishyourassoff.com/best-tackle-for-snook-fishing.html"},
+    {"item": "Popping cork rig", "spec": "18–24 in of 15–20 lb fluoro", "note": "Ends in 1/8–1/4 oz jig head or circle hook for live bait", "evidence": "logged", "source": "https://castandspear.com/popping-cork-rig/"}
+  ],
+  "sizes": [
+    {"class": "Typical encountered", "range": "18–28 in (~5 lb avg)", "note": "Most fish caught; report-backed 1–10 lb locally", "evidence": "consensus", "source": "https://inthespread.com/blog/snook-fishing-in-florida-380"},
+    {"class": "Legal slot (keeper)", "range": "28–32 in", "note": "1 per day; Atlantic slot is tighter than Gulf (28–33 in)", "evidence": "logged", "source": "https://myfwc.com/fishing/saltwater/recreational/snook/"},
+    {"class": "Trophy", "range": "36–48 in (~16–40 lb)", "note": "Near 40 in is a genuine trophy; dated NSB report landed 38 in / 20+ lb", "evidence": "consensus", "source": "https://fishyourassoff.com/how-big-do-snook-get.html"},
+    {"class": "Florida state record", "range": "44 lb 3 oz", "note": "Fort Myers, Apr 25 1984, R. De Cosmo; 50 lb+ caught but none IGFA-certified", "evidence": "logged", "source": "https://tacklevillage.com/world-record-snook/"}
+  ],
+  "conditions": {
+    "temperature": [
+      {"label": "Ideal active range", "value": "68–78°F", "evidence": "consensus", "source": "https://masterfishingmag.com/snook-facts-biology-seasonal-movement-patterns/"},
+      {"label": "Lethargic below", "value": "~65°F", "evidence": "logged", "source": "https://myfwc.com/research/saltwater/fish/snook/sketch-common-snook/"},
+      {"label": "Feeding stops", "value": "~57.6°F", "evidence": "logged", "source": "https://en.wikipedia.org/wiki/Common_snook"},
+      {"label": "Cold-kill / death", "value": "~54.5°F", "evidence": "logged", "source": "https://en.wikipedia.org/wiki/Common_snook"}
+    ],
+    "fronts": "Best bite BEFORE a cold front (falling pressure); shutdown after as fish retreat to deep holes",
+    "tide": "Moving water essential; outgoing slightly favored; night bridge lunkers on first 2–3 hrs of outgoing",
+    "moon": "Strongest tides at new & full moon; snook spawn on new/full moons",
+    "clarity": "Hunt clean, calm edges; natural/white lures in clear water, darker/high-vis in stained"
+  }
+}

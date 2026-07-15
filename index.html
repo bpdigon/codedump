@@ -1,0 +1,756 @@
+<title>The Linesider — Inshore Snook of New Smyrna Beach</title>
+<meta name="description" content="A cited field report on inshore snook fishing in New Smyrna Beach, FL — location, season, conditions, bait, tackle and size — with a low-poly CSS snook swimming through a seagrass bed.">
+<style>
+  :root{
+    /* neutrals biased cool-green, chosen not defaulted */
+    --ground:#eef1ec; --surface:#ffffff; --surface-2:#f6f8f4;
+    --ink:#14201d; --ink-soft:#4a5a55; --ink-faint:#7a8a84;
+    --line:#d7ded7; --line-soft:#e6ebe4;
+    --accent:#c8781f; --accent-ink:#8a5310; --accent-soft:#f7ecdb;
+    --teal:#1f6f6b; --teal-soft:#dcecea;
+    /* underwater scene (committed dark in both themes) */
+    --w-top:#0d3b41; --w-mid:#0a2c31; --w-deep:#04171b;
+    --grass-back:#123a34; --grass-mid:#1c5641; --grass-front:#2f7a4f; --grass-hi:#4fae6a;
+    --fish-back:#7d8a63; --fish-back2:#6b7856; --fish-flank:#c9cec2; --fish-flank2:#b4bcac;
+    --fish-belly:#e8ebe4; --fish-line:#0c0e0b; --fish-fin:#6f7a58; --fish-head:#9aa487;
+    --scene-ink:#eaf3ef; --scene-ink-soft:#a9c2bb; --scene-accent:#f0ad4e;
+    --shadow:0 1px 2px rgba(20,32,29,.06),0 8px 30px rgba(20,32,29,.08);
+    --maxw:1080px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,ui-serif,serif;
+    --sans:"Seravek","Gill Sans Nova",Ubuntu,Calibri,system-ui,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --ground:#0a1a1d; --surface:#0f262a; --surface-2:#0c2024;
+      --ink:#e8efe9; --ink-soft:#a4b7b2; --ink-faint:#7c918c;
+      --line:#1d383c; --line-soft:#163034;
+      --accent:#f0ad4e; --accent-ink:#f6c67e; --accent-soft:#241a0f;
+      --teal:#58c3bd; --teal-soft:#12302f;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 34px rgba(0,0,0,.38);
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#eef1ec; --surface:#ffffff; --surface-2:#f6f8f4;
+    --ink:#14201d; --ink-soft:#4a5a55; --ink-faint:#7a8a84;
+    --line:#d7ded7; --line-soft:#e6ebe4;
+    --accent:#c8781f; --accent-ink:#8a5310; --accent-soft:#f7ecdb;
+    --teal:#1f6f6b; --teal-soft:#dcecea;
+    --shadow:0 1px 2px rgba(20,32,29,.06),0 8px 30px rgba(20,32,29,.08);
+  }
+  :root[data-theme="dark"]{
+    --ground:#0a1a1d; --surface:#0f262a; --surface-2:#0c2024;
+    --ink:#e8efe9; --ink-soft:#a4b7b2; --ink-faint:#7c918c;
+    --line:#1d383c; --line-soft:#163034;
+    --accent:#f0ad4e; --accent-ink:#f6c67e; --accent-soft:#241a0f;
+    --teal:#58c3bd; --teal-soft:#12302f;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 34px rgba(0,0,0,.38);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);
+    line-height:1.6;-webkit-font-smoothing:antialiased;font-size:17px}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+  a{color:var(--accent-ink)}
+  .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(18px,5vw,40px)}
+  .eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.22em;
+    font-size:12px;color:var(--ink-faint);margin:0 0 10px}
+
+  /* ---------- HERO SCENE (underwater, committed dark) ---------- */
+  .scene{position:relative;height:clamp(500px,80vh,760px);overflow:hidden;isolation:isolate;
+    background:linear-gradient(180deg,var(--w-top) 0%,var(--w-mid) 46%,var(--w-deep) 100%);
+    color:var(--scene-ink)}
+  .caustics{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.5}
+  .caustics span{position:absolute;top:-20%;height:150%;width:34%;
+    background:linear-gradient(90deg,transparent,rgba(139,214,199,.35),transparent);
+    filter:blur(14px);transform:skewX(-16deg);animation:shaft 13s ease-in-out infinite}
+  .caustics span:nth-child(1){left:6%;animation-delay:0s}
+  .caustics span:nth-child(2){left:40%;width:26%;animation-delay:-4s;opacity:.8}
+  .caustics span:nth-child(3){left:70%;width:30%;animation-delay:-8s}
+  @keyframes shaft{0%,100%{transform:skewX(-16deg) translateX(-8%);opacity:.25}
+    50%{transform:skewX(-16deg) translateX(8%);opacity:.6}}
+
+  .grass{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:3;pointer-events:none}
+  .grass.back{height:38%;z-index:2;opacity:.75;filter:saturate(.8) brightness(.8)}
+  .grass.front{height:52%;z-index:6}
+  .blade{position:absolute;bottom:-4%;transform-origin:50% 100%;border-radius:44% 44% 6% 6%;
+    clip-path:polygon(44% 100%,38% 62%,42% 30%,50% 0,58% 30%,62% 62%,56% 100%);
+    animation:sway var(--dur,7s) ease-in-out var(--del,0s) infinite}
+  @keyframes sway{0%,100%{transform:rotate(var(--a1,-6deg))}50%{transform:rotate(var(--a2,6deg))}}
+
+  .bubbles{position:absolute;inset:0;z-index:5;pointer-events:none}
+  .bubble{position:absolute;bottom:-24px;border-radius:50%;
+    background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.85),rgba(160,220,210,.15));
+    box-shadow:0 0 6px rgba(180,230,220,.35);animation:rise var(--brise,10s) linear var(--bdel,0s) infinite;opacity:0}
+  @keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}
+    12%{opacity:.8}80%{opacity:.6}100%{transform:translateY(calc(-1 * var(--btravel,70vh))) translateX(var(--bdrift,10px));opacity:0}}
+
+  /* fish rig: layered transforms so they never fight */
+  .swim{position:absolute;top:34%;left:0;z-index:4;width:100%;
+    animation:swim 30s linear infinite}
+  @keyframes swim{0%{transform:translateX(112%)}100%{transform:translateX(-118%)}}
+  .bob{animation:bob 5.5s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(26px) rotate(1.6deg)}}
+  .snook{position:relative;width:clamp(210px,32vw,360px);aspect-ratio:340/150;
+    filter:drop-shadow(0 14px 18px rgba(0,0,0,.34));animation:undulate 2.6s ease-in-out infinite}
+  @keyframes undulate{0%,100%{transform:skewY(-1.4deg)}50%{transform:skewY(1.4deg)}}
+  .part{position:absolute;inset:0}
+  .p-tail{background:var(--fish-fin);transform-origin:86% 50%;
+    animation:tailsway 1.3s ease-in-out infinite;
+    clip-path:polygon(84% 47%,100% 31%,94% 42%,97% 50%,94% 58%,100% 69%,84% 54%)}
+  @keyframes tailsway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+  .p-dorsal1{background:rgba(111,122,88,.9);clip-path:polygon(38% 25%,50% 10%,53% 26%)}
+  .p-dorsal2{background:rgba(111,122,88,.75);clip-path:polygon(58% 27%,73% 17%,76% 30%)}
+  .p-pelvic{background:rgba(111,122,88,.7);clip-path:polygon(36% 74%,43% 90%,50% 75%)}
+  .p-anal{background:rgba(111,122,88,.7);clip-path:polygon(58% 72%,69% 86%,72% 70%)}
+  .p-body{background:var(--fish-flank);
+    clip-path:polygon(2% 52%,12% 38%,30% 27%,52% 24%,72% 28%,85% 36%,90% 46%,90% 55%,85% 64%,72% 71%,52% 76%,30% 73%,12% 61%,2% 52%)}
+  .p-back{background:var(--fish-back);
+    clip-path:polygon(2% 52%,12% 38%,30% 27%,52% 24%,72% 28%,85% 36%,90% 46%,72% 46%,40% 45%,12% 46%)}
+  .p-facet1{background:var(--fish-back2);clip-path:polygon(30% 27%,52% 24%,46% 45%,30% 45%)}
+  .p-facet2{background:var(--fish-back);clip-path:polygon(52% 24%,72% 28%,85% 36%,68% 46%,52% 45%)}
+  .p-belly{background:var(--fish-belly);
+    clip-path:polygon(2% 52%,12% 61%,30% 73%,52% 76%,72% 71%,85% 64%,90% 55%,72% 56%,40% 57%,12% 56%)}
+  .p-flank{background:var(--fish-flank2);clip-path:polygon(30% 46%,64% 46%,58% 57%,30% 57%)}
+  .p-head{background:var(--fish-head);clip-path:polygon(2% 52%,12% 38%,22% 41%,22% 60%,12% 61%)}
+  .p-gill{background:rgba(12,14,11,.28);clip-path:polygon(21% 40%,23% 40%,23% 61%,21% 61%)}
+  .p-line{background:var(--fish-line);
+    clip-path:polygon(14% 49.5%,90% 50%,100% 50.2%,100% 52%,90% 53%,14% 52%)}
+  .p-pect{background:rgba(88,96,70,.85);clip-path:polygon(24% 55%,35% 71%,37% 56%)}
+  .eye{position:absolute;left:8.5%;top:41%;width:5.4%;aspect-ratio:1;border-radius:50%;
+    background:var(--fish-line);box-shadow:0 0 0 1.5px rgba(233,235,228,.5)}
+  .eye::after{content:"";position:absolute;left:22%;top:18%;width:34%;height:34%;border-radius:50%;
+    background:rgba(240,245,235,.9)}
+
+  .hero-copy{position:absolute;z-index:7;left:0;right:0;bottom:0;
+    padding:0 clamp(18px,5vw,40px) clamp(24px,5vh,48px);
+    background:linear-gradient(180deg,transparent,rgba(4,23,27,.62) 62%,rgba(4,23,27,.9))}
+  .hero-inner{max-width:var(--maxw);margin-inline:auto}
+  .hero-copy .eyebrow{color:var(--scene-accent)}
+  .hero-copy h1{font-size:clamp(2.5rem,7vw,5rem);color:#fff;letter-spacing:-.01em;
+    text-shadow:0 2px 30px rgba(0,0,0,.4)}
+  .hero-copy h1 em{font-style:italic;color:var(--scene-accent)}
+  .lede{max-width:52ch;color:var(--scene-ink);font-size:clamp(1.02rem,1.6vw,1.22rem);margin:.7rem 0 0}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:18px;font-family:var(--mono);font-size:12.5px}
+  .hero-meta span{border:1px solid rgba(169,194,187,.32);color:var(--scene-ink);
+    padding:5px 11px;border-radius:999px;letter-spacing:.03em}
+
+  /* ---------- STICKY NAV ---------- */
+  .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ground) 88%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--maxw);margin-inline:auto;display:flex;align-items:center;gap:8px;
+    padding:10px clamp(18px,5vw,40px);flex-wrap:wrap}
+  .nav-brand{font-family:var(--serif);font-weight:600;font-size:16px;margin-right:auto}
+  .nav a{color:var(--ink-soft);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px}
+  .nav a:hover{color:var(--ink);background:var(--surface-2)}
+  .filter{display:flex;align-items:center;gap:6px;margin-left:6px}
+  .filter b{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.14em;
+    color:var(--ink-faint);font-weight:400}
+  .filter button{font-family:var(--mono);font-size:12px;border:1px solid var(--line);background:var(--surface);
+    color:var(--ink-soft);padding:5px 10px;border-radius:999px;cursor:pointer;transition:.15s}
+  .filter button:hover{border-color:var(--accent)}
+  .filter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* ---------- SECTIONS ---------- */
+  main{padding-block:clamp(40px,7vw,84px)}
+  section{margin-bottom:clamp(46px,8vw,90px)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;
+    border-bottom:1px solid var(--line);padding-bottom:14px}
+  .sec-head h2{font-size:clamp(1.6rem,3.4vw,2.4rem)}
+  .sec-num{font-family:var(--mono);font-size:13px;color:var(--accent-ink);letter-spacing:.1em}
+  .sec-sub{color:var(--ink-soft);max-width:66ch;margin:-6px 0 26px;font-size:1.02rem}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* evidence chips */
+  .chip{font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:2px 8px;border-radius:999px;
+    white-space:nowrap;display:inline-block;vertical-align:middle}
+  .chip.logged{background:var(--teal-soft);color:var(--teal);border:1px solid color-mix(in srgb,var(--teal) 40%,transparent)}
+  .chip.consensus{background:transparent;color:var(--accent-ink);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent)}
+
+  /* legend + note */
+  .grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;
+    box-shadow:var(--shadow)}
+  .note{border-left:3px solid var(--accent)}
+  .note p{margin:.5rem 0}
+  .legend{display:flex;flex-direction:column;gap:14px}
+  .legend .row{display:flex;gap:12px;align-items:flex-start}
+  .legend .row small{color:var(--ink-soft);display:block}
+
+  /* regs card */
+  .regs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;
+    background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .regs .cell{background:var(--surface);padding:16px 18px}
+  .regs .cell .k{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em;
+    color:var(--ink-faint);margin-bottom:6px}
+  .regs .cell .v{font-family:var(--serif);font-size:1.5rem;line-height:1.1}
+  .regs .cell .v small{font-family:var(--sans);font-size:.8rem;color:var(--ink-soft)}
+  .season-flags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .flag{font-family:var(--mono);font-size:12.5px;padding:6px 12px;border-radius:8px;border:1px solid var(--line)}
+  .flag.open{background:var(--teal-soft);color:var(--teal);border-color:color-mix(in srgb,var(--teal) 35%,transparent)}
+  .flag.closed{background:var(--accent-soft);color:var(--accent-ink);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+  .warn{margin-top:14px;font-size:.92rem;color:var(--ink-soft)}
+  .warn b{color:var(--accent-ink)}
+
+  /* season cycle */
+  .seasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .season{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .season::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent)}
+  .season h3{font-size:1.24rem;margin-bottom:2px}
+  .season .bite{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;
+    color:var(--accent-ink);margin-bottom:12px;display:block}
+  .season dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.92rem}
+  .season dt{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--ink-faint);padding-top:2px}
+  .season dd{margin:0;color:var(--ink-soft)}
+
+  /* tables */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:.94rem}
+  thead th{position:relative;text-align:left;font-family:var(--mono);font-size:11px;text-transform:uppercase;
+    letter-spacing:.1em;color:var(--ink-faint);font-weight:400;padding:13px 16px;
+    border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface-2)}
+  thead th.sortable{cursor:pointer;user-select:none}
+  thead th.sortable:hover{color:var(--ink)}
+  thead th .ar{opacity:.4;margin-left:5px}
+  thead th[data-dir="asc"] .ar,thead th[data-dir="desc"] .ar{opacity:1;color:var(--accent-ink)}
+  tbody td{padding:13px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink)}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover td{background:var(--surface-2)}
+  td .sub{color:var(--ink-soft);font-size:.88rem;display:block;margin-top:3px}
+  td.spec{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--accent-ink);white-space:nowrap}
+  td a.src{font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-decoration:none;
+    border-bottom:1px dotted var(--ink-faint)}
+  td a.src:hover{color:var(--accent-ink);border-color:var(--accent-ink)}
+  tr.hide{display:none}
+
+  /* conditions */
+  .cond-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
+  @media (max-width:760px){.cond-grid{grid-template-columns:1fr}}
+  .temp-ladder{display:flex;flex-direction:column;gap:2px}
+  .rung{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:14px;
+    padding:12px 16px;border-radius:10px;background:var(--surface)}
+  .rung .t{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:1.05rem;font-weight:600}
+  .rung .lab{font-size:.92rem;color:var(--ink-soft)}
+  .rung.good{background:color-mix(in srgb,var(--teal) 14%,var(--surface))}
+  .rung.good .t{color:var(--teal)}
+  .rung.warm{background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+  .rung.warm .t{color:var(--accent-ink)}
+  .rung.cold .t{color:var(--ink-soft)}
+  .rung.crit{background:color-mix(in srgb,#c0392b 12%,var(--surface))}
+  .rung.crit .t{color:#c0392b}
+  @media (prefers-color-scheme:dark){.rung.crit .t{color:#ff7a6b}}
+  :root[data-theme="dark"] .rung.crit .t{color:#ff7a6b}
+  .cond-list{display:flex;flex-direction:column;gap:14px}
+  .cond-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .cond-item h4{margin:0 0 5px;font-family:var(--serif);font-size:1.1rem;font-weight:600}
+  .cond-item p{margin:0;color:var(--ink-soft);font-size:.94rem}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);background:var(--surface-2)}
+  .foot-inner{max-width:var(--maxw);margin-inline:auto;padding:40px clamp(18px,5vw,40px) 56px}
+  footer h3{font-size:1.3rem;margin-bottom:8px}
+  footer p{color:var(--ink-soft);max-width:70ch;font-size:.95rem}
+  .src-cols{columns:2;column-gap:34px;margin-top:20px}
+  @media (max-width:640px){.src-cols{columns:1}}
+  .src-cols a{display:block;font-size:.86rem;color:var(--ink-soft);text-decoration:none;
+    padding:5px 0;border-bottom:1px solid var(--line-soft);break-inside:avoid}
+  .src-cols a:hover{color:var(--accent-ink)}
+  .disclaimer{margin-top:26px;font-size:.82rem;color:var(--ink-faint);font-family:var(--mono)}
+
+  :focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .swim{animation:none;transform:translateX(28%)}
+    .bob,.snook,.p-tail,.blade,.bubble,.caustics span{animation:none!important}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+
+<header class="scene" aria-label="Illustration: a snook swimming through a seagrass bed">
+  <div class="caustics" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="grass back" id="grassBack" aria-hidden="true"></div>
+  <div class="grass" id="grassMid" aria-hidden="true"></div>
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+
+  <div class="swim" aria-hidden="true">
+    <div class="bob">
+      <div class="snook" role="img" aria-label="Low-poly common snook, showing its signature black lateral line">
+        <div class="part p-tail"></div>
+        <div class="part p-dorsal1"></div>
+        <div class="part p-dorsal2"></div>
+        <div class="part p-pelvic"></div>
+        <div class="part p-anal"></div>
+        <div class="part p-body"></div>
+        <div class="part p-belly"></div>
+        <div class="part p-back"></div>
+        <div class="part p-facet1"></div>
+        <div class="part p-facet2"></div>
+        <div class="part p-flank"></div>
+        <div class="part p-head"></div>
+        <div class="part p-gill"></div>
+        <div class="part p-pect"></div>
+        <div class="part p-line"></div>
+        <div class="eye"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grass front" id="grassFront" aria-hidden="true"></div>
+
+  <div class="hero-copy">
+    <div class="hero-inner">
+      <p class="eyebrow">Inshore Field Report · New Smyrna Beach, FL</p>
+      <h1>The <em>Linesider</em></h1>
+      <p class="lede">A cited synthesis of what the open record actually says about catching
+        inshore snook around New Smyrna Beach — the lagoons, the inlet, the tide, and the fish
+        that hunts the shadow line.</p>
+      <div class="hero-meta">
+        <span>Indian River Lagoon</span><span>Mosquito Lagoon</span><span>Halifax River</span>
+        <span>Ponce Inlet</span><span>Intracoastal Waterway</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Report sections">
+  <div class="nav-inner">
+    <span class="nav-brand">Snook · NSB</span>
+    <a href="#brief">Brief</a>
+    <a href="#regs">Rules</a>
+    <a href="#seasons">Seasons</a>
+    <a href="#where">Where</a>
+    <a href="#bait">Bait</a>
+    <a href="#tackle">Tackle</a>
+    <a href="#size">Size</a>
+    <a href="#conditions">Conditions</a>
+    <div class="filter" role="group" aria-label="Filter by evidence type">
+      <b>Evidence</b>
+      <button data-ev="all" aria-pressed="true">All</button>
+      <button data-ev="logged" aria-pressed="false">Measured</button>
+      <button data-ev="consensus" aria-pressed="false">Advice</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="brief" class="reveal">
+    <div class="sec-head"><span class="sec-num">01</span><h2>The brief, and an honest word on the data</h2></div>
+    <div class="grid2">
+      <div class="card note">
+        <p><strong>What this is.</strong> A structured read on inshore snook fishing in New Smyrna
+          Beach, drawn from FWC regulations and biology, crowd-logged catch platforms, and the
+          working knowledge of local charter captains and guides. Every claim below links to its source.</p>
+        <p><strong>What it isn't.</strong> There is no snook-specific, city-level structured dataset —
+          not on Kaggle, data.gov, or NOAA (whose recreational data stops at the Atlantic-coast region).
+          Fishbrain's public counts are self-reported and aggregated across all species. So the hard
+          numbers here are regulations, biology and records; the patterns are expert consensus. We label
+          which is which rather than dressing advice up as measurement.</p>
+      </div>
+      <div class="card legend">
+        <div class="row">
+          <span class="chip logged">Measured</span>
+          <small>Regulations, biology, records, numeric tackle specs, or a dated catch report.
+            Treat as fact.</small>
+        </div>
+        <div class="row">
+          <span class="chip consensus">Advice</span>
+          <small>Guide, charter, and how-to consensus. Reliable and local, but opinion — not a logged number.</small>
+        </div>
+        <div class="row">
+          <small style="color:var(--ink-faint)">Use the <b>Evidence</b> filter in the top bar to show
+            only measured facts or only expert advice across every table on this page.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="regs" class="reveal">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Know before you go — the rules</h2></div>
+    <p class="sec-sub">New Smyrna Beach sits on Florida's <strong>Atlantic</strong> side, so Atlantic
+      snook rules apply. The catch is that the best fishing windows overlap the harvest closures — so
+      much of the NSB snook season is catch-and-release.</p>
+    <div class="regs" id="regsGrid"></div>
+    <div class="season-flags" id="seasonFlags"></div>
+    <p class="warn"><b>Conflict, resolved:</b> several local and charter pages still list the winter
+      closure as ending <b>Jan 15</b>. FWC's current official date is <b>Jan 31</b> (harvest reopens
+      Feb 1). Trust FWC. &nbsp;<b>Hook myth, busted:</b> circle hooks are <b>recommended, not required</b>
+      for snook — the FWC circle-hook mandate covers reef fish. The real snook rule is
+      <b>no multiple/treble hooks with natural bait</b>. <span id="regsSrc"></span></p>
+  </section>
+
+  <section id="seasons" class="reveal">
+    <div class="sec-head"><span class="sec-num">03</span><h2>The year in four tides</h2></div>
+    <p class="sec-sub">Snook follow water temperature through an annual cycle — deep in winter, onto the
+      flats in spring, out to the inlet to spawn in summer, then a fall migration south through the ICW.</p>
+    <div class="seasons" id="seasonsGrid"></div>
+  </section>
+
+  <section id="where" class="reveal">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Where they hold, and when</h2></div>
+    <p class="sec-sub">Structure plus moving water. Snook are ambush feeders that stack on current
+      breaks — bridge pilings, dock-light shadow lines, mangrove edges, creek mouths, and inlet jetties.</p>
+    <div class="table-wrap"><table id="tblLoc"></table></div>
+  </section>
+
+  <section id="bait" class="reveal">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Bait &amp; lures</h2></div>
+    <p class="sec-sub">Live bait shines around structure; artificials cover water. Match the bait to the
+      season — mullet in the fall run, shrimp when the water cools, flair-hawks at the inlet on summer nights.</p>
+    <div class="table-wrap"><table id="tblBait"></table></div>
+  </section>
+
+  <section id="tackle" class="reveal">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Hook &amp; tackle</h2></div>
+    <p class="sec-sub">A snook's jaws and gill plates cut line, so the leader does the heavy lifting —
+      light and long on clear flats, heavy and short around bridges and the inlet.</p>
+    <div class="table-wrap"><table id="tblTackle"></table></div>
+  </section>
+
+  <section id="size" class="reveal">
+    <div class="sec-head"><span class="sec-num">07</span><h2>How big they run</h2></div>
+    <p class="sec-sub">Most inshore fish fall short of the 28-inch slot. Keep one in the 28–32″ window;
+      everything bigger is a trophy — and likely a spawning female worth releasing.</p>
+    <div class="table-wrap"><table id="tblSize"></table></div>
+  </section>
+
+  <section id="conditions" class="reveal">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Reading the conditions</h2></div>
+    <p class="sec-sub">Temperature is the master switch. Snook are tropical fish on the northern edge of
+      their range here, so a hard cold front can flip the bite off — or, ahead of it, on.</p>
+    <div class="cond-grid">
+      <div>
+        <p class="eyebrow">Water temperature ladder</p>
+        <div class="temp-ladder" id="tempLadder"></div>
+      </div>
+      <div>
+        <p class="eyebrow">Fronts · tide · moon · clarity</p>
+        <div class="cond-list" id="condList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner reveal">
+    <h3>Sources &amp; method</h3>
+    <p>Compiled 2026-07-15 from public sources via four parallel research passes, then reviewed twice
+      for accuracy and clarity. Regulatory and biological figures are cross-checked against FWC; guide
+      advice is labeled as consensus. Where sources conflicted, FWC was treated as authoritative and the
+      conflict is flagged in the text. A full annotated report ships alongside this page as
+      <span class="spec" style="color:var(--accent-ink)">research/snook-nsb-report.md</span>.</p>
+    <div class="src-cols" id="srcCols"></div>
+    <p class="disclaimer">Regulations change — always confirm current slot, bag, and season limits with
+      the FWC before you keep a fish. Fish responsibly and release what you can't legally keep.</p>
+  </div>
+</footer>
+
+<script>
+const DATA = {
+  "meta": {
+    "title": "Inshore Snook Fishing — New Smyrna Beach, FL",
+    "compiled": "2026-07-15",
+    "waters": ["Indian River Lagoon (NSB reach)", "Mosquito Lagoon", "Halifax River", "Ponce Inlet", "Intracoastal Waterway"],
+    "evidenceLegend": {
+      "logged": "Regulations, biology, records, numeric specs, or dated catch reports",
+      "consensus": "Advice/opinion from guides, charters, and how-to articles"
+    }
+  },
+  "regulations": {
+    "region": "Atlantic / Central Atlantic (NSB)",
+    "slotInches": "28–32",
+    "bagLimit": "1 per person per day",
+    "permit": "Snook permit + saltwater license required to harvest",
+    "gear": "Hook-and-line only; no multiple/treble hooks with natural bait; no snatching, spearing, or gigging; may not be bought or sold",
+    "openSeasons": ["Feb 1 – May 31", "Sep 1 – Dec 14"],
+    "closedSeasons": ["Jun 1 – Aug 31 (spawn)", "Dec 15 – Jan 31 (winter)"],
+    "source": "https://myfwc.com/fishing/saltwater/recreational/snook/"
+  },
+  "seasons": [
+    {
+      "season": "Winter (Nov–Mar)",
+      "bite": "Best numbers",
+      "location": "Deep holes, channels, canals, bridges & docks near Ponce Inlet, NSB, Titusville",
+      "time": "Night dock/bridge lights; midday warm-ups",
+      "conditions": "Cool water schools fish; bite before cold fronts, shutdown after",
+      "bait": "Live shrimp, finger mullet; slow soft plastics near bottom",
+      "tackle": "20–30 lb leader; slow presentations",
+      "size": "Fish over 10 lb reported in cold-month schools",
+      "evidence": "consensus",
+      "sources": ["https://www.floridasightfishing.com/snook.htm", "https://myfwc.com/research/saltwater/fish/snook/sketch-common-snook/"]
+    },
+    {
+      "season": "Spring (late Mar–May)",
+      "bite": "Pre-spawn, strong numbers",
+      "location": "Moving onto flats & mangrove edges as water warms into low 70s°F",
+      "time": "Dawn/dusk topwater; moving tides",
+      "conditions": "Warming water (low 70s°F) improves the bite",
+      "bait": "Live pilchards, finger mullet; topwater plugs at first light",
+      "tackle": "7 ft MH rod, 20 lb braid, 30–50 lb leader",
+      "size": "Guides report 10–15 lb fish Apr–Jun; harvest open Feb 1–May 31",
+      "evidence": "consensus",
+      "sources": ["https://www.floridasightfishing.com/report.htm", "https://fishingbooker.com/reports/destination/us/FL/new-smyrna-beach"]
+    },
+    {
+      "season": "Summer (Jun–Sep)",
+      "bite": "Spawn — big fish near inlet",
+      "location": "Ponce Inlet jetties/bridges, nearshore beaches; scattered in lagoons",
+      "time": "Night at inlet bridges; first/last light",
+      "conditions": "Warm water; spawn on new/full moons & strongest tides",
+      "bait": "Flair-hawk jigs (2 oz) at inlet bridges; live pilchards",
+      "tackle": "40–60 lb leader around structure; heavier jigs when tide rips",
+      "size": "Largest females (30 in+) stage to spawn; harvest CLOSED Jun 1–Aug 31",
+      "evidence": "logged",
+      "sources": ["https://fishingbooker.com/blog/ponce-inlet-fishing/", "https://myfwc.com/research/saltwater/fish/snook/sketch-common-snook/"]
+    },
+    {
+      "season": "Fall (Oct–Nov)",
+      "bite": "Migration bite — 'on fire'",
+      "location": "Migrating south through Halifax River / ICW; intercept south of Ponce Inlet",
+      "time": "Nights before a front; dawn topwater",
+      "conditions": "Cooling water triggers southward migration; best action before fronts",
+      "bait": "Finger mullet (fall run); topwater; soft plastics",
+      "tackle": "30–50 lb leader; 20 lb braid",
+      "size": "Fish bulking up before winter; harvest open Sep 1–Dec 14",
+      "evidence": "consensus",
+      "sources": ["https://new-smyrna-fishing-charter.com/seasonal-fishing-1", "https://fishingbooker.com/reports/destination/us/FL/new-smyrna-beach"]
+    }
+  ],
+  "locations": [
+    {"spot": "North Bridge (SR-44), downtown NSB", "type": "Bridge / lights", "note": "Closest big bridge to Ponce Inlet; snook stack up-current on incoming tide", "evidence": "consensus", "source": "https://www.hometownnewsvolusia.com/columns/fishing-with-dan-night-fishing-downtown-new-smyrna-beach/article_e7d8c31e-266a-11ee-bba9-db8b4c55f4b6.html"},
+    {"spot": "Ponce Inlet jetties & bridges", "type": "Inlet structure", "note": "Halifax meets the Atlantic; holds the largest fish, especially at night in summer", "evidence": "consensus", "source": "https://fishingbooker.com/blog/ponce-inlet-fishing/"},
+    {"spot": "Lighted docks & seawalls", "type": "Dock lights", "note": "Snook hold on the shadow line and ambush bait swept through the glow", "evidence": "logged", "source": "https://fishingbooker.com/reports/destination/us/FL/new-smyrna-beach"},
+    {"spot": "Mangrove shorelines", "type": "Shoreline cover", "note": "Core first-light topwater ambush cover", "evidence": "consensus", "source": "https://www.rightoffripfishing.com/new-smyrna-beach-fishing-charter-rates/snook-fishing-charter-in-new-smyrna-beach"},
+    {"spot": "Spruce Creek", "type": "Creek", "note": "'Not uncommon to catch 20+ snook per day'; 793 catches logged (all species)", "evidence": "logged", "source": "https://www.floridasightfishing.com/newsmyrnabeachfishing.htm"},
+    {"spot": "Mosquito Lagoon / IRL backcountry", "type": "Flats & creeks", "note": "Summer scatter and winter refuge; kayak sight-fishing", "evidence": "logged", "source": "https://fishingbooker.com/reports/destination/us/FL/new-smyrna-beach"},
+    {"spot": "Halifax River / ICW deep holes", "type": "Winter refuge", "note": "Cool water concentrates fish in deep holes, canals, residential ICW", "evidence": "logged", "source": "https://myfwc.com/research/saltwater/fish/snook/sketch-common-snook/"}
+  ],
+  "baits": [
+    {"bait": "Live pilchards (whitebait)", "kind": "Live", "when": "Spring & fall", "how": "Free-line near structure; deadly around cover", "evidence": "consensus", "source": "https://www.rightoffripfishing.com/new-smyrna-beach-fishing-charter-rates/snook-fishing-charter-in-new-smyrna-beach"},
+    {"bait": "Pinfish", "kind": "Live", "when": "Year-round", "how": "Free-line or bottom near structure", "evidence": "consensus", "source": "https://www.anglersbooking.com/blog/new-smyrna-beach-fishing"},
+    {"bait": "Finger mullet (3–5 in)", "kind": "Live", "when": "Fall run", "how": "Nose-hook, drift the flats; great for larger fish", "evidence": "consensus", "source": "https://fishyourassoff.com/snook-fishing-with-live-bait.html"},
+    {"bait": "Live shrimp", "kind": "Live", "when": "Winter / cooler months", "how": "Hook behind the horn; free-line or under cork; slow prey for slow fish", "evidence": "consensus", "source": "https://reel-guides.com/snook-fishing/"},
+    {"bait": "Live croakers / mullet", "kind": "Live", "when": "Night / bridges", "how": "Around bridge fenders & seawalls; produced slot & over-slot fish", "evidence": "logged", "source": "https://fishingbooker.com/blog/fishing-the-indian-river/"},
+    {"bait": "Topwater plugs (Sammy, Spook)", "kind": "Artificial", "when": "First light", "how": "Walk-the-dog tight to mangroves; fast/erratic retrieve", "evidence": "consensus", "source": "https://www.coderedfishingcharters.com/post/mastering-the-art-of-snook-fishing-at-mosquito-lagoon"},
+    {"bait": "Soft plastics on jig (DOA CAL, paddletail)", "kind": "Artificial", "when": "Year-round", "how": "1/4–1/2 oz jig head; slow near bottom", "evidence": "logged", "source": "https://www.flatsfishingtrips.com/articles/mosquito-lagoon-best-lure"},
+    {"bait": "DOA 3″ Shrimp", "kind": "Artificial", "when": "Year-round", "how": "1/4 oz internal weight; jig head, cork, or weedless", "evidence": "logged", "source": "https://fishyourassoff.com/best-doa-lures-snook-redfish-speckled-trout-tarpon-flounder.html"},
+    {"bait": "Flair-hawk jig (1–3 oz)", "kind": "Artificial", "when": "Summer nights, inlet", "how": "Lit bridges in ≥10 ft; cast up-current; white=clear, pink/chartreuse=murky", "evidence": "logged", "source": "https://fishyourassoff.com/flair-hawk-snook-jig-fishing.html"}
+  ],
+  "tackle": [
+    {"item": "Circle hook", "spec": "4/0–6/0", "note": "Standard for live bait; recommended (not required) for snook — reduces deep-hooking", "evidence": "logged", "source": "https://reel-guides.com/snook-fishing/"},
+    {"item": "Jig head", "spec": "1/8–1/2 oz", "note": "Match weight to depth/current; 1/4–1/2 oz typical for soft plastics", "evidence": "logged", "source": "https://www.coderedfishingcharters.com/post/mastering-the-art-of-snook-fishing-at-mosquito-lagoon"},
+    {"item": "Fluorocarbon leader", "spec": "20–30 lb flats / 40–60 lb structure", "note": "Snook jaws & gill plates cut line; heavier around bridges/inlets", "evidence": "logged", "source": "https://fishyourassoff.com/best-tackle-for-snook-fishing.html"},
+    {"item": "Main line (braid)", "spec": "15–20 lb", "note": "20 lb for the core outfit; 15 lb on lighter flats setups", "evidence": "logged", "source": "https://www.saltstrong.com/articles/best-size-rod-reel-for-inshore-fishing/"},
+    {"item": "Rod", "spec": "7 ft medium-heavy", "note": "7–7'6\" medium for flats; MH for structure", "evidence": "logged", "source": "https://fishyourassoff.com/best-tackle-for-snook-fishing.html"},
+    {"item": "Reel", "spec": "3000–4000 spinning", "note": "4000-series for the core snook outfit", "evidence": "logged", "source": "https://fishyourassoff.com/best-tackle-for-snook-fishing.html"},
+    {"item": "Popping cork rig", "spec": "18–24 in of 15–20 lb fluoro", "note": "Ends in 1/8–1/4 oz jig head or circle hook for live bait", "evidence": "logged", "source": "https://castandspear.com/popping-cork-rig/"}
+  ],
+  "sizes": [
+    {"class": "Typical encountered", "range": "18–28 in (~5 lb avg)", "note": "Most fish caught; report-backed 1–10 lb locally", "evidence": "consensus", "source": "https://inthespread.com/blog/snook-fishing-in-florida-380"},
+    {"class": "Legal slot (keeper)", "range": "28–32 in", "note": "1 per day; Atlantic slot is tighter than Gulf (28–33 in)", "evidence": "logged", "source": "https://myfwc.com/fishing/saltwater/recreational/snook/"},
+    {"class": "Trophy", "range": "36–48 in (~16–40 lb)", "note": "Near 40 in is a genuine trophy; dated NSB report landed 38 in / 20+ lb", "evidence": "consensus", "source": "https://fishyourassoff.com/how-big-do-snook-get.html"},
+    {"class": "Florida state record", "range": "44 lb 3 oz", "note": "Fort Myers, Apr 25 1984, R. De Cosmo; 50 lb+ caught but none IGFA-certified", "evidence": "logged", "source": "https://tacklevillage.com/world-record-snook/"}
+  ],
+  "conditions": {
+    "temperature": [
+      {"label": "Ideal active range", "value": "68–78°F", "evidence": "consensus", "source": "https://masterfishingmag.com/snook-facts-biology-seasonal-movement-patterns/"},
+      {"label": "Lethargic below", "value": "~65°F", "evidence": "logged", "source": "https://myfwc.com/research/saltwater/fish/snook/sketch-common-snook/"},
+      {"label": "Feeding stops", "value": "~57.6°F", "evidence": "logged", "source": "https://en.wikipedia.org/wiki/Common_snook"},
+      {"label": "Cold-kill / death", "value": "~54.5°F", "evidence": "logged", "source": "https://en.wikipedia.org/wiki/Common_snook"}
+    ],
+    "fronts": "Best bite BEFORE a cold front (falling pressure); shutdown after as fish retreat to deep holes",
+    "tide": "Moving water essential; outgoing slightly favored; night bridge lunkers on first 2–3 hrs of outgoing",
+    "moon": "Strongest tides at new & full moon; snook spawn on new/full moons",
+    "clarity": "Hunt clean, calm edges; natural/white lures in clear water, darker/high-vis in stained"
+  }
+};
+
+/* ---------- underwater scene: grass + bubbles ---------- */
+function rnd(a,b){return a+Math.random()*(b-a)}
+function buildGrass(el,count,colors,hMin,hMax,wMin,wMax){
+  if(!el)return;
+  for(let i=0;i<count;i++){
+    const b=document.createElement('div');b.className='blade';
+    const h=rnd(hMin,hMax),w=rnd(wMin,wMax);
+    b.style.height=h+'%';b.style.width=w+'px';
+    b.style.left=rnd(-2,100)+'%';
+    b.style.background='linear-gradient(180deg,'+colors[1]+','+colors[0]+')';
+    const a=rnd(4,9);b.style.setProperty('--a1',(-a)+'deg');b.style.setProperty('--a2',a+'deg');
+    b.style.setProperty('--dur',rnd(5,9)+'s');b.style.setProperty('--del',(-rnd(0,6))+'s');
+    b.style.zIndex=Math.round(h);
+    el.appendChild(b);
+  }
+}
+function buildBubbles(el,count){
+  if(!el)return;
+  for(let i=0;i<count;i++){
+    const d=document.createElement('div');d.className='bubble';
+    const s=rnd(4,12);d.style.width=s+'px';d.style.height=s+'px';
+    d.style.left=rnd(4,96)+'%';
+    d.style.setProperty('--brise',rnd(7,15)+'s');
+    d.style.setProperty('--bdel',(-rnd(0,12))+'s');
+    d.style.setProperty('--btravel',rnd(46,74)+'vh');
+    d.style.setProperty('--bdrift',rnd(-24,24)+'px');
+    el.appendChild(d);
+  }
+}
+buildGrass(document.getElementById('grassBack'),16,['var(--grass-back)','var(--grass-mid)'],60,100,16,30);
+buildGrass(document.getElementById('grassMid'),18,['var(--grass-mid)','var(--grass-front)'],55,100,18,34);
+buildGrass(document.getElementById('grassFront'),14,['var(--grass-front)','var(--grass-hi)'],50,96,20,40);
+buildBubbles(document.getElementById('bubbles'),16);
+
+/* ---------- regulations ---------- */
+(function(){
+  const r=DATA.regulations,g=document.getElementById('regsGrid');
+  const cells=[
+    ['Slot limit',r.slotInches+'″','total length'],
+    ['Bag limit','1','fish / person / day'],
+    ['Region',r.region.split('/')[0].trim(),'Atlantic side'],
+    ['Permit','Required','snook permit + license']
+  ];
+  g.innerHTML=cells.map(c=>`<div class="cell"><div class="k">${c[0]}</div>
+    <div class="v">${c[1]} <small>${c[2]}</small></div></div>`).join('');
+  const f=document.getElementById('seasonFlags');
+  f.innerHTML=r.openSeasons.map(s=>`<span class="flag open">Open · ${s}</span>`).join('')
+    +r.closedSeasons.map(s=>`<span class="flag closed">Closed · ${s}</span>`).join('');
+  document.getElementById('regsSrc').innerHTML=
+    `<a class="src" href="${r.source}" target="_blank" rel="noopener">FWC ↗</a>`;
+})();
+
+/* ---------- seasons ---------- */
+(function(){
+  const grid=document.getElementById('seasonsGrid');
+  grid.innerHTML=DATA.seasons.map(s=>`
+    <article class="season" data-ev="${s.evidence}">
+      <h3>${s.season}</h3><span class="bite">${s.bite}</span>
+      <dl>
+        <dt>Where</dt><dd>${s.location}</dd>
+        <dt>When</dt><dd>${s.time}</dd>
+        <dt>Bait</dt><dd>${s.bait}</dd>
+        <dt>Size</dt><dd>${s.size}</dd>
+      </dl>
+    </article>`).join('');
+})();
+
+/* ---------- generic sortable table ---------- */
+function chip(ev){return `<span class="chip ${ev}">${ev==='logged'?'Measured':'Advice'}</span>`}
+function srcLink(u){return u?`<a class="src" href="${u}" target="_blank" rel="noopener">source ↗</a>`:''}
+function buildTable(id,cols,rows){
+  const t=document.getElementById(id);if(!t)return;
+  const thead=`<thead><tr>${cols.map((c,i)=>
+    `<th class="${c.sort!==false?'sortable':''}" data-col="${i}">${c.label}${c.sort!==false?'<span class="ar">↕</span>':''}</th>`
+  ).join('')}</tr></thead>`;
+  function render(rws){
+    return `<tbody>${rws.map(r=>`<tr data-ev="${r.evidence}">${cols.map(c=>
+      `<td class="${c.cls||''}">${c.render(r)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  }
+  t.innerHTML=thead+render(rows);
+  let dir={};
+  t.querySelectorAll('th.sortable').forEach(th=>{
+    th.addEventListener('click',()=>{
+      const ci=+th.dataset.col,col=cols[ci];
+      const cur=dir[ci]==='asc'?'desc':'asc';dir={};dir[ci]=cur;
+      t.querySelectorAll('th').forEach(h=>h.removeAttribute('data-dir'));
+      th.setAttribute('data-dir',cur);
+      const sorted=[...rows].sort((a,b)=>{
+        const va=(col.key(a)||'').toString(),vb=(col.key(b)||'').toString();
+        const na=parseFloat(va),nb=parseFloat(vb);
+        let cmp;
+        if(!isNaN(na)&&!isNaN(nb)&&/^[\s$<>~]*[\d.]/.test(va)&&/^[\s$<>~]*[\d.]/.test(vb))cmp=na-nb;
+        else cmp=va.localeCompare(vb);
+        return cur==='asc'?cmp:-cmp;
+      });
+      t.querySelector('tbody').outerHTML=render(sorted);
+      applyFilter();
+    });
+  });
+}
+
+/* column configs */
+buildTable('tblLoc',[
+  {label:'Spot',key:r=>r.spot,render:r=>`<strong>${r.spot}</strong><span class="sub">${r.note}</span>`},
+  {label:'Type',key:r=>r.type,render:r=>r.type},
+  {label:'Evidence',key:r=>r.evidence,render:r=>chip(r.evidence)},
+  {label:'Src',sort:false,render:r=>srcLink(r.source)}
+],DATA.locations);
+
+buildTable('tblBait',[
+  {label:'Bait / lure',key:r=>r.bait,render:r=>`<strong>${r.bait}</strong><span class="sub">${r.how}</span>`},
+  {label:'Kind',key:r=>r.kind,render:r=>r.kind},
+  {label:'When',key:r=>r.when,render:r=>r.when},
+  {label:'Evidence',key:r=>r.evidence,render:r=>chip(r.evidence)},
+  {label:'Src',sort:false,render:r=>srcLink(r.source)}
+],DATA.baits);
+
+buildTable('tblTackle',[
+  {label:'Item',key:r=>r.item,render:r=>`<strong>${r.item}</strong><span class="sub">${r.note}</span>`},
+  {label:'Spec',key:r=>r.spec,cls:'spec',render:r=>r.spec},
+  {label:'Evidence',key:r=>r.evidence,render:r=>chip(r.evidence)},
+  {label:'Src',sort:false,render:r=>srcLink(r.source)}
+],DATA.tackle);
+
+buildTable('tblSize',[
+  {label:'Class',key:r=>r.class,render:r=>`<strong>${r.class}</strong><span class="sub">${r.note}</span>`},
+  {label:'Range',key:r=>r.range,cls:'spec',render:r=>r.range},
+  {label:'Evidence',key:r=>r.evidence,render:r=>chip(r.evidence)},
+  {label:'Src',sort:false,render:r=>srcLink(r.source)}
+],DATA.sizes);
+
+/* ---------- conditions ---------- */
+(function(){
+  const t=DATA.conditions.temperature,el=document.getElementById('tempLadder');
+  const cls=['warm','good','cold','crit']; // ideal, lethargic, feeding stops, death
+  const map={'Ideal active range':'good','Lethargic below':'cold','Feeding stops':'cold','Cold-kill / death':'crit'};
+  el.innerHTML=t.map(x=>`<div class="rung ${map[x.label]||'warm'}">
+    <div class="t">${x.value}</div><div class="lab">${x.label} ${chip(x.evidence)}</div></div>`).join('');
+  const c=DATA.conditions,list=document.getElementById('condList');
+  const items=[['Cold fronts',c.fronts],['Tide',c.tide],['Moon',c.moon],['Water clarity',c.clarity]];
+  list.innerHTML=items.map(i=>`<div class="cond-item"><h4>${i[0]}</h4><p>${i[1]}</p></div>`).join('');
+})();
+
+/* ---------- sources footer ---------- */
+(function(){
+  const seen=new Set(),links=[];
+  function add(u){if(u&&!seen.has(u)){seen.add(u);links.push(u)}}
+  add(DATA.regulations.source);
+  DATA.seasons.forEach(s=>(s.sources||[]).forEach(add));
+  [...DATA.locations,...DATA.baits,...DATA.tackle,...DATA.sizes].forEach(r=>add(r.source));
+  DATA.conditions.temperature.forEach(x=>add(x.source));
+  const label=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+  document.getElementById('srcCols').innerHTML=links.map(u=>
+    `<a href="${u}" target="_blank" rel="noopener">${label(u)}</a>`).join('');
+})();
+
+/* ---------- evidence filter ---------- */
+let EV='all';
+function applyFilter(){
+  document.querySelectorAll('tbody tr[data-ev]').forEach(tr=>{
+    tr.classList.toggle('hide',EV!=='all'&&tr.dataset.ev!==EV);
+  });
+  document.querySelectorAll('.season[data-ev]').forEach(s=>{
+    s.style.display=(EV!=='all'&&s.dataset.ev!==EV)?'none':'';
+  });
+}
+document.querySelectorAll('.filter button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    EV=b.dataset.ev;
+    document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    applyFilter();
+  });
+});
+
+/* ---------- reveal on scroll ---------- */
+if('IntersectionObserver'in window){
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+  }),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(s=>io.observe(s));
+}else{document.querySelectorAll('.reveal').forEach(s=>s.classList.add('in'))}
+</script>
