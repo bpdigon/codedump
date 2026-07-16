@@ -95,13 +95,29 @@ def f_season(species_cfg: dict, season: str) -> float:
     return float(table.get(season, 1.0))
 
 
-def f_conditions(species_cfg: dict, env: EnvSnapshot) -> float:
-    """Sky / wind fine-tuning: overcast and light chop help; gales hurt."""
+# Exposed flats where a hard wind muddies the water and wrecks sight-fishing.
+# Wind has little effect in sheltered channels/structure/mangrove/inlet, so the
+# gale penalty is habitat-dependent (plan section 10.4 / 5.4).
+_EXPOSED_FLATS = frozenset({"flat", "pothole", "open"})
+
+
+def f_conditions(species_cfg: dict, env: EnvSnapshot, habitat: str = "") -> float:
+    """Sky / wind fine-tuning: overcast and light chop help; a gale hurts.
+
+    High wind muddies the *exposed flats* (grass flat, pothole, open water) and
+    kills sight-fishing there, but barely dents the bite in sheltered
+    channels/structure/mangrove/inlet. The cloud-cover bonus and glassy-calm
+    low-light behaviour are habitat-independent.
+    """
     factor = 1.0 + 0.15 * env.cloud
     if env.rain:
         factor *= 1.05
     if env.wind_speed > 18.0:
-        factor *= max(0.6, 1.0 - (env.wind_speed - 18.0) * 0.03)
+        over = env.wind_speed - 18.0
+        if habitat in _EXPOSED_FLATS:
+            factor *= max(0.6, 1.0 - over * 0.03)   # muddy, hard to sight-fish
+        else:
+            factor *= max(0.9, 1.0 - over * 0.006)  # sheltered: minor effect
     elif env.wind_speed < 2.0:
         factor *= 0.95  # glassy-calm slows the reaction bite
     return _clamp(factor, 0.5, 1.4)
@@ -134,7 +150,7 @@ def activity(
         * f_moon(species_cfg, env.moon_phase)
         * f_habitat(species_cfg, habitat)
         * f_season(species_cfg, env.season)
-        * f_conditions(species_cfg, env)
+        * f_conditions(species_cfg, env, habitat)
         * f_bait(species_cfg, bait, bait_cfg)
     )
     return _clamp(product, 0.0, ACTIVITY_CEILING)

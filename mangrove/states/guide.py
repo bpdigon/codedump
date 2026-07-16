@@ -22,13 +22,6 @@ _BLURB = {
     "jack_crevalle": "Blunt-headed brawler that runs bait to the surface.",
 }
 
-_HAB_NAME = {
-    "flat": "grass flat", "oyster": "oyster bar", "mangrove": "mangrove",
-    "channel": "channel", "inlet": "inlet", "pothole": "pothole",
-    "open": "open water", "dock": "dock",
-}
-
-
 class GuideState(State):
     transparent = False
 
@@ -129,7 +122,7 @@ class GuideState(State):
         # Habitats (top affinities).
         hab = cfg.get("habitat", {})
         top = sorted(hab.items(), key=lambda kv: kv[1], reverse=True)[:4]
-        hs = "  ".join(f"{_HAB_NAME.get(k,k)} x{v:.1f}" for k, v in top)
+        hs = "  ".join(f"{ui.habitat_label(k, k).lower()} x{v:.1f}" for k, v in top)
         r.put(3, y, "Best habitat:", ui.CYAN, ui.BLACK)
         r.put(17, y, hs[: w - 20], ui.WHITE, ui.BLACK)
         y += 1

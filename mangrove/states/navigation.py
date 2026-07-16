@@ -8,19 +8,6 @@ from ..bite_engine import bite_outlook
 
 HUD_H = 3  # rows reserved at the bottom for the status bar.
 
-_HABITAT_NAME = {
-    "flat": "Grass Flat",
-    "oyster": "Oyster Bar",
-    "mangrove": "Mangrove",
-    "channel": "Channel",
-    "inlet": "Inlet",
-    "pothole": "Pothole",
-    "open": "Open Water",
-    "dock": "Dock",
-    "island_point": "Spoil Island",
-    "": "Open Water",
-}
-
 _MOVE_KEYS = {
     "up": (0, -1), "w": (0, -1),
     "down": (0, 1), "s": (0, 1),
@@ -104,7 +91,7 @@ class NavigationState(State):
         if world.would_ground(nx, ny, tide):
             boat.stall()
             tile = world.tile_at(nx, ny)
-            what = _HABITAT_NAME.get(tile.habitat, "the bar")
+            what = ui.habitat_label(tile.habitat, "the bar")
             self._flash(f"Aground on {what}! You spooked the flat.")
         else:
             boat.commit_move(nx, ny)
@@ -198,7 +185,7 @@ class NavigationState(State):
         r.put(1, y0, line1[: w - 2], ui.WHITE, ui.DARK)
 
         cloud = int(env.cloud * 100)
-        spot = _HABITAT_NAME.get(hab, "Water")
+        spot = ui.habitat_label(hab)
         landmark = world.nearest_landmark(boat.x, boat.y)
         rain = " RAIN" if env.rain else ""
         line2 = (

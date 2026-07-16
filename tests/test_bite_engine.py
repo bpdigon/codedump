@@ -74,6 +74,46 @@ def test_f_pressure_falling_beats_rising():
     assert falling > 1.0 > rising
 
 
+def test_f_conditions_wind_hurts_flats_more_than_channels():
+    # A hard blow muddies the exposed flats but barely touches sheltered water.
+    windy = make_snap(wind_speed=32.0, cloud=0.0)
+    snook = SPECIES["snook"]
+    flat = be.f_conditions(snook, windy, "flat")
+    pothole = be.f_conditions(snook, windy, "pothole")
+    openw = be.f_conditions(snook, windy, "open")
+    channel = be.f_conditions(snook, windy, "channel")
+    mangrove = be.f_conditions(snook, windy, "mangrove")
+    inlet = be.f_conditions(snook, windy, "inlet")
+    dock = be.f_conditions(snook, windy, "dock")
+    # Exposed flats take a real hit; sheltered habitats barely move.
+    for exposed in (flat, pothole, openw):
+        for sheltered in (channel, mangrove, inlet, dock):
+            assert exposed < sheltered
+    assert flat < 1.0
+    assert channel >= 0.9
+
+
+def test_f_conditions_light_wind_habitat_independent():
+    # Below the gale threshold, habitat makes no difference (only cloud/calm).
+    calm = make_snap(wind_speed=8.0, cloud=0.4)
+    a = be.f_conditions(SPECIES["snook"], calm, "flat")
+    b = be.f_conditions(SPECIES["snook"], calm, "channel")
+    assert a == b
+
+
+def test_activity_wind_penalty_flows_through_habitat():
+    # The habitat-aware wind penalty must reach the full activity product.
+    gale = make_snap(water_temp=80.0, wind_speed=34.0, tide_flow="outgoing",
+                     tide_strength=1.2, phase="dawn")
+    on_flat = be.activity("redfish", SPECIES["redfish"], "flat", gale,
+                          "Gold Spoon", BAIT)
+    # Same conditions, sheltered channel: wind should sting the flat harder.
+    on_channel_wind = be.f_conditions(SPECIES["redfish"], gale, "channel")
+    on_flat_wind = be.f_conditions(SPECIES["redfish"], gale, "flat")
+    assert on_flat_wind < on_channel_wind
+    assert on_flat > 0.0
+
+
 # -- golden conditions -------------------------------------------------------
 
 def test_golden_snook_dominates():

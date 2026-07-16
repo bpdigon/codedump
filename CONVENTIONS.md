@@ -67,6 +67,10 @@ unit-tested headlessly. Rendering/input live only in `renderer.py`, `input.py`, 
 - Helper factor functions `f_temp, f_time, f_tide, f_pressure, f_moon, f_habitat, f_season, f_conditions, f_bait`
   each accept the species cfg + relevant env fields and return a float. Keep them
   individually testable. Use piecewise-linear interpolation for temp curves.
+  `f_conditions(species_cfg, env, habitat="")` is habitat-aware: the high-wind
+  penalty hits the exposed flats (grass_flat/pothole/open_water) and barely
+  touches sheltered channels/structure/mangrove/inlet (plan §10.4). `activity`
+  threads its `habitat` argument through to it.
 
 ### world.py — the SCROLLING world (a core deliverable)
 - `class Tile`: `glyph, fg, bg, navigable, anchorable, habitat, depth`.

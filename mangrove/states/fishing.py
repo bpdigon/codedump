@@ -12,13 +12,6 @@ _HOOKSET_BASE = 0.9
 _NIBBLE_S = 0.35   # telegraph lead-in before the window opens
 _SPOOK_ON_MISS = 0.3
 
-_HABITAT_NAME = {
-    "flat": "Grass Flat", "oyster": "Oyster Bar", "mangrove": "Mangrove",
-    "channel": "Channel", "inlet": "Inlet", "pothole": "Pothole",
-    "open": "Open Water", "dock": "Dock", "island_point": "Spoil Island",
-    "": "Open Water",
-}
-
 _TELEGRAPH = {
     "tarpon": "a huge boil erupts —",
     "snook": "a sharp THUMP —",
@@ -163,7 +156,7 @@ class FishingState(State):
         w, h = r.size
         env = self._snap
         r.clear(ui.WHITE, ui.NAVY)
-        spot = _HABITAT_NAME.get(self.habitat, "Water")
+        spot = ui.habitat_label(self.habitat)
         landmark = self.game.world.nearest_landmark(*self.tile)
         title = f"MANGROVE MADNESS — anchored at {spot} ({landmark})"
         r.put(ui.center(title, w), 1, title, ui.GOLD, ui.NAVY)

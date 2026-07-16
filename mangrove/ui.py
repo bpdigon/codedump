@@ -52,6 +52,29 @@ def phase_accent(phase: str) -> int:
     return _PHASE_BANNER.get(phase, CYAN)
 
 
+# -- habitat labels ---------------------------------------------------------
+# Single source of truth for turning a tile's habitat tag into a display name,
+# shared by the navigation HUD, the fishing scene and the field guide so the
+# three can never drift apart.
+HABITAT_LABEL = {
+    "flat": "Grass Flat",
+    "oyster": "Oyster Bar",
+    "mangrove": "Mangrove",
+    "channel": "Channel",
+    "inlet": "Inlet",
+    "pothole": "Pothole",
+    "open": "Open Water",
+    "dock": "Dock",
+    "island_point": "Spoil Island",
+    "": "Open Water",
+}
+
+
+def habitat_label(habitat: str, default: str = "Water") -> str:
+    """Title-case display name for a habitat tag (``default`` if unknown)."""
+    return HABITAT_LABEL.get(habitat, default)
+
+
 # -- box drawing ------------------------------------------------------------
 def draw_box(
     r: Renderer,
