@@ -34,14 +34,25 @@ class Logbook:
     # -- persistence --------------------------------------------------------
 
     def load(self) -> None:
-        if self.path.is_file():
-            try:
-                data = json.loads(self.path.read_text(encoding="utf-8"))
-                self.entries = list(data.get("entries", []))
-                self.achievements = list(data.get("achievements", []))
-            except (json.JSONDecodeError, OSError):  # pragma: no cover
-                self.entries = []
-                self.achievements = []
+        if not self.path.is_file():
+            return
+        try:
+            data = json.loads(self.path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError, ValueError):
+            data = None
+        # A corrupt file may parse to valid JSON that isn't the expected
+        # object shape (a list, number, string, or null); ignore it rather
+        # than crash on ``.get``.
+        if not isinstance(data, dict):
+            self.entries = []
+            self.achievements = []
+            return
+        entries = data.get("entries", [])
+        achievements = data.get("achievements", [])
+        self.entries = list(entries) if isinstance(entries, list) else []
+        self.achievements = (
+            list(achievements) if isinstance(achievements, list) else []
+        )
 
     def save(self) -> None:
         data = {"entries": self.entries, "achievements": self.achievements}

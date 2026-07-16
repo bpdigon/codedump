@@ -50,7 +50,8 @@ class TitleState(State):
                 }
             )
         self._bubbles = [
-            {"x": rng.randrange(0, max(1, w)), "y": float(rng.randint(8, h - 3)),
+            {"x": rng.randrange(0, max(1, w)),
+             "y": float(rng.randint(8, max(8, h - 3))),
              "vy": rng.uniform(2.0, 5.0)}
             for _ in range(14)
         ]

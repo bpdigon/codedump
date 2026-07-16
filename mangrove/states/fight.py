@@ -109,7 +109,7 @@ class FightState(State):
         r.put(ui.center(head, w), 2, head, ui.GOLD, ui.DARK)
 
         mid = w // 2
-        bar_w = min(40, w - 30)
+        bar_w = max(1, min(40, w - 30))
 
         # Tension meter (keep out of the red).
         t_color = ui.GREEN
@@ -130,7 +130,7 @@ class FightState(State):
               ui.CYAN, ui.DARK)
 
         # Distance track.
-        track_w = min(48, w - 20)
+        track_w = max(1, min(48, w - 20))
         pos = int((1.0 - min(1.0, f.distance / self._max_distance)) * (track_w - 1))
         track = ["─"] * track_w
         track[max(0, min(track_w - 1, pos))] = "●"

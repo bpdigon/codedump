@@ -143,6 +143,11 @@ class Game:
         self.bait_order = self._bait_order()
         self.current_bait = self.bait_order[0] if self.bait_order else "Live Shrimp"
 
+        # Minimum playable terminal; below this the render path shows a resize
+        # notice instead of letting states draw garbage or crash (plan §2/§11).
+        self.min_cols = int(self.config.get("game.min_cols", 100))
+        self.min_rows = int(self.config.get("game.min_rows", 30))
+
         self.logbook = Logbook()
         self.stack = StateStack()
         self.running = False
@@ -204,8 +209,31 @@ class Game:
         if top is not None:
             top.update(dt)
 
+    def too_small(self) -> bool:
+        """True when the renderer is below the minimum playable size."""
+        w, h = self.renderer.size
+        return w < self.min_cols or h < self.min_rows
+
+    def _render_resize_notice(self) -> None:
+        """Draw a 'please resize' screen in place of the current state."""
+        from . import ui
+
+        r = self.renderer
+        w, h = r.size
+        msg = f"Please resize your terminal to at least {self.min_cols}x{self.min_rows}."
+        cur = f"(currently {w}x{h})"
+        row = max(0, h // 2)
+        r.put(max(0, ui.center(msg, w)), row, msg[:w], ui.WHITE, ui.BLACK)
+        if h > 1:
+            r.put(max(0, ui.center(cur, w)), min(h - 1, row + 1), cur[:w],
+                  ui.DIM, ui.BLACK)
+
     def render(self) -> None:
         self.renderer.clear()
+        if self.too_small():
+            self._render_resize_notice()
+            self.renderer.flush()
+            return
         for state in self.stack.visible_chain():
             state.render(self.renderer)
         self.renderer.flush()
