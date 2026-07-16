@@ -435,6 +435,30 @@ def test_red_zone_too_long_snaps_the_line():
     assert fight.result.reason == "snapped"
 
 
+def test_red_dwell_is_not_double_counted():
+    """Time in the red must accumulate at the real dt, once per fixed tick.
+
+    Regression: ``_check_end`` used to add ~1/60s of red-dwell on top of the
+    ``tick_red`` accumulation, so the line snapped ~25% sooner than
+    ``SNAP_LIMIT_S`` intends. Drive both calls (as ``FightState`` does) while
+    pinned in the red and assert the dwell equals exactly N*dt.
+    """
+    from mangrove.fight import Fight, RED_ZONE, SNAP_LIMIT_S
+
+    cfg = load_config()
+    fight = Fight("redfish", cfg.species["redfish"], 30.0, random.Random(1))
+    fight.tension = 1.0  # solidly in the red
+    n = 10               # 0.5s of dwell < SNAP_LIMIT_S, so it must not snap yet
+    for _ in range(n):
+        fight.update(DT_SIM, "reel")   # reeling keeps tension pinned in the red
+        fight.tick_red(DT_SIM)
+        if fight.done:
+            break
+    assert fight.tension >= RED_ZONE
+    assert not fight.done, "snapped early — red-dwell is being double-counted"
+    assert abs(fight._red_time - n * DT_SIM) < 1e-6
+
+
 def test_missing_the_tarpon_bow_throws_the_hook():
     cfg = load_config()
     reasons = set()

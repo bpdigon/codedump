@@ -192,10 +192,9 @@ class Fight:
     def _check_end(self) -> None:
         if self.result is not None:
             return
-        # Red-zone dwell -> snap.
-        if self.tension >= RED_ZONE:
-            self._red_time += 1.0 / 60.0  # approximate; state feeds ~fixed dt
-        # (dwell accumulation handled in tick via add_red below)
+        # Red-zone dwell -> snap is accumulated in tick_red() with the real dt;
+        # do NOT also add to it here or the dwell is double-counted and the line
+        # snaps ~25% sooner than SNAP_LIMIT_S intends.
         # Landing: worn out and at the boat.
         if self.stamina <= 0.0 and self.distance <= LAND_DISTANCE:
             self.result = FightResult(True, "landed", self.size)

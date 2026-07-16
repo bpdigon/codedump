@@ -37,11 +37,13 @@ class TitleState(State):
         for i in range(9):
             name, color = _FISH_TYPES[rng.randrange(len(_FISH_TYPES))]
             facing = "right" if rng.random() < 0.5 else "left"
+            # art.sprite() already returns the correct left/right variant for
+            # `facing`, so the drifting fish face the way they swim.
             sprite = art.sprite(name, facing)
             line = sprite[0] if sprite else ">°>"
             self._fish.append(
                 {
-                    "line": line if facing == "right" else line,
+                    "line": line,
                     "color": color,
                     "x": float(rng.randrange(0, max(1, w))),
                     "y": rng.randint(7, max(8, h - 6)),
