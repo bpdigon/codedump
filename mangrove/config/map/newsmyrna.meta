@@ -1,0 +1,104 @@
+# Metadata for the New Smyrna / north Mosquito Lagoon map (newsmyrna.tiles).
+#
+# `legend` maps each SOURCE char in the .tiles grid to a display glyph, colours
+# (256-colour palette indices; renderer degrades to monochrome under 256), and
+# the gameplay properties the World and BiteEngine consume. `habitat` strings
+# MUST match the keys in species.yaml habitat tables:
+#   mangrove dock channel inlet oyster pothole flat open
+#
+# `depth` is feet at mean tide; the grounding check adds the tide height so
+# skinny tiles "dry out" near low water. `navigable`=can the boat occupy it;
+# `anchorable`=can you fish it (structure tiles are fished from the adjacent
+# water cell the boat sits on).
+
+default_char: "."
+
+legend:
+  "#":
+    glyph: "▓"
+    fg: 101
+    navigable: false
+    anchorable: false
+    habitat: ""
+    depth: 0.0
+  ".":
+    glyph: "~"
+    fg: 38
+    navigable: true
+    anchorable: true
+    habitat: open
+    depth: 4.0
+  ",":
+    glyph: "\""
+    fg: 71
+    navigable: true
+    anchorable: true
+    habitat: flat
+    depth: 1.4
+  "o":
+    glyph: "°"
+    fg: 223
+    navigable: true
+    anchorable: true
+    habitat: pothole
+    depth: 2.6
+  "%":
+    glyph: "▒"
+    fg: 130
+    navigable: false
+    anchorable: true
+    habitat: oyster
+    depth: 0.5
+  "M":
+    glyph: "♣"
+    fg: 22
+    navigable: false
+    anchorable: true
+    habitat: mangrove
+    depth: 0.0
+  "c":
+    glyph: "≈"
+    fg: 26
+    navigable: true
+    anchorable: true
+    habitat: channel
+    depth: 8.0
+  "D":
+    glyph: "="
+    fg: 180
+    navigable: false
+    anchorable: true
+    habitat: dock
+    depth: 3.0
+  "S":
+    glyph: "▲"
+    fg: 101
+    navigable: false
+    anchorable: false
+    habitat: island_point
+    depth: 0.0
+  "I":
+    glyph: "≋"
+    fg: 45
+    navigable: true
+    anchorable: true
+    habitat: inlet
+    depth: 10.0
+
+# Local coupling to the ocean pulse: gentle in the back creeks (west), full
+# strength at the inlet (east). tide_influence_at() interpolates west->east and
+# lifts any inlet tile to `inlet_boost`.
+tide_influence:
+  mode: east_west
+  west: 0.18
+  east: 1.0
+  inlet_boost: 1.0
+
+landmarks:
+  - {name: "Ponce Inlet",    x: 228, y: 18}
+  - {name: "Tiger Shoals",   x: 180, y: 48}
+  - {name: "Georges Bar",    x: 150, y: 95}
+  - {name: "the Clinkers",   x: 127, y: 62}
+  - {name: "ICW Channel",    x: 120, y: 100}
+  - {name: "Haulover Canal", x: 20,  y: 125}
+  - {name: "Oak Hill Creeks", x: 16, y: 55}
