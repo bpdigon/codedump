@@ -1,0 +1,38 @@
+# Bait / lure list for Mangrove Madness.
+# Per-species effectiveness lives in species.yaml under each species' `bait`
+# table (keyed by the display names below). This file carries presentation
+# order and Field-Guide notes.
+#
+# The `order` controls the 1..5 hotkeys in the fishing screen.
+
+baits:
+  Live Shrimp:
+    order: 1
+    kind: live
+    notes: >
+      The do-it-all inshore bait. Nothing refuses a lively shrimp under a
+      popping cork. Deadly on trout, drum, and finicky reds.
+  Finger Mullet:
+    order: 2
+    kind: live
+    notes: >
+      A big, wounded finger mullet is candy for snook and tarpon staged on
+      moving water. Match the hatch when the mullet run is on.
+  Soft Plastic:
+    order: 3
+    kind: artificial
+    notes: >
+      Paddle-tails and jerk shads on a jighead. Versatile searching lure for
+      covering flats and potholes; work it slow near the bottom.
+  Topwater:
+    order: 4
+    kind: artificial
+    notes: >
+      Walk-the-dog plugs at first and last light. Explosive strikes from snook
+      and jacks; useless in the harsh midday sun.
+  Gold Spoon:
+    order: 5
+    kind: artificial
+    notes: >
+      The classic weedless redfish spoon. Flash and thump call fish across a
+      grass flat; a tailing red can't leave it alone.

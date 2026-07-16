@@ -1,0 +1,262 @@
+# Species tables for Mangrove Madness (plan section 10.4).
+#
+# Every target/bycatch entry uses the SAME schema so bite_engine can treat them
+# uniformly:
+#   base                 : baseline appeal multiplier
+#   portrait             : assets/ascii reference name (left/right variants)
+#   size_inches          : {min, max, mode} for the skewed size roll
+#   temp_curve           : list of [waterTempF, multiplier], piecewise-linear
+#   time                 : per-phase multiplier {night, dawn, day, dusk}
+#   tide                 : per-flow multiplier {incoming, outgoing, slack}
+#   habitat              : per-habitat multiplier
+#   pressure_sensitivity : how strongly barometric swings move the fish (0..~1.3)
+#   moon_bonus           : how much spring tides (new/full moon) help (~0..0.4)
+#   season               : per-season multiplier {summer, spring, fall, winter}
+#   fight                : {stamina, strength, run_freq, structure_seek, jump}
+#   bait                 : per-bait multiplier keyed by bait display name
+#
+# ---- PRIMARY TARGETS -------------------------------------------------------
+
+snook:
+  base: 1.0
+  portrait: snook
+  size_inches: {min: 18, max: 42, mode: 26}
+  # Snook are notoriously cold-sensitive; peak appetite in the low 80s.
+  temp_curve:
+    - [50, 0.02]
+    - [58, 0.10]
+    - [65, 0.40]
+    - [72, 0.90]
+    - [78, 1.30]
+    - [84, 1.40]
+    - [90, 0.90]
+    - [96, 0.40]
+  time: {night: 1.0, dawn: 1.6, day: 0.7, dusk: 1.6}
+  tide: {incoming: 1.1, outgoing: 1.5, slack: 0.6}
+  habitat:
+    mangrove: 1.6
+    dock: 1.4
+    channel: 1.0
+    inlet: 1.2
+    oyster: 1.1
+    pothole: 0.9
+    flat: 0.7
+    open: 0.6
+  pressure_sensitivity: 1.0
+  moon_bonus: 0.25
+  season: {summer: 1.2, spring: 1.0, fall: 1.1, winter: 0.5}
+  fight: {stamina: 0.7, strength: 0.8, run_freq: 0.5, structure_seek: 0.95, jump: 0.2}
+  bait:
+    Live Shrimp: 1.2
+    Finger Mullet: 1.4
+    Soft Plastic: 1.1
+    Topwater: 1.3
+    Gold Spoon: 0.8
+
+redfish:
+  base: 1.0
+  portrait: redfish
+  size_inches: {min: 16, max: 44, mode: 27}
+  # Hardy; tolerate a wide band, tail happily on cool flats.
+  temp_curve:
+    - [45, 0.20]
+    - [55, 0.50]
+    - [65, 0.90]
+    - [72, 1.20]
+    - [80, 1.30]
+    - [86, 1.10]
+    - [92, 0.70]
+    - [98, 0.30]
+  time: {night: 0.8, dawn: 1.2, day: 1.0, dusk: 1.2}
+  tide: {incoming: 1.2, outgoing: 1.1, slack: 0.8}
+  habitat:
+    flat: 1.5
+    oyster: 1.4
+    pothole: 1.3
+    mangrove: 1.0
+    dock: 0.9
+    channel: 0.9
+    inlet: 0.9
+    open: 0.7
+  pressure_sensitivity: 0.7
+  moon_bonus: 0.20
+  season: {summer: 1.0, spring: 1.0, fall: 1.2, winter: 0.9}
+  fight: {stamina: 0.85, strength: 0.9, run_freq: 0.6, structure_seek: 0.4, jump: 0.0}
+  bait:
+    Live Shrimp: 1.3
+    Finger Mullet: 1.1
+    Soft Plastic: 1.0
+    Topwater: 0.9
+    Gold Spoon: 1.4
+
+tarpon:
+  base: 1.0
+  portrait: tarpon
+  size_inches: {min: 30, max: 90, mode: 48}
+  # The silver king: tropical, shuts off hard in cold water.
+  temp_curve:
+    - [50, 0.005]
+    - [58, 0.03]
+    - [66, 0.15]
+    - [74, 0.60]
+    - [80, 1.10]
+    - [86, 1.50]
+    - [90, 1.40]
+    - [96, 0.70]
+  time: {night: 1.1, dawn: 1.4, day: 0.9, dusk: 1.4}
+  tide: {incoming: 1.3, outgoing: 1.2, slack: 0.7}
+  habitat:
+    inlet: 1.6
+    channel: 1.5
+    open: 1.2
+    dock: 1.0
+    mangrove: 0.9
+    oyster: 0.8
+    pothole: 0.7
+    flat: 0.7
+  pressure_sensitivity: 1.2
+  moon_bonus: 0.30
+  season: {summer: 1.4, spring: 0.8, fall: 0.9, winter: 0.15}
+  fight: {stamina: 1.0, strength: 1.0, run_freq: 0.8, structure_seek: 0.2, jump: 0.95}
+  bait:
+    Live Shrimp: 0.9
+    Finger Mullet: 1.5
+    Soft Plastic: 1.0
+    Topwater: 1.2
+    Gold Spoon: 0.7
+
+# ---- BYCATCH (lighter fights, forgiving values) ----------------------------
+
+seatrout:
+  base: 0.9
+  portrait: seatrout
+  size_inches: {min: 12, max: 28, mode: 17}
+  temp_curve:
+    - [48, 0.20]
+    - [58, 0.60]
+    - [68, 1.10]
+    - [75, 1.30]
+    - [82, 1.10]
+    - [88, 0.70]
+    - [94, 0.30]
+  time: {night: 0.9, dawn: 1.3, day: 0.9, dusk: 1.3}
+  tide: {incoming: 1.1, outgoing: 1.1, slack: 0.9}
+  habitat:
+    flat: 1.4
+    pothole: 1.4
+    oyster: 1.1
+    channel: 1.0
+    mangrove: 0.9
+    dock: 0.9
+    inlet: 0.8
+    open: 0.8
+  pressure_sensitivity: 0.6
+  moon_bonus: 0.15
+  season: {summer: 1.0, spring: 1.1, fall: 1.1, winter: 1.0}
+  fight: {stamina: 0.4, strength: 0.4, run_freq: 0.3, structure_seek: 0.2, jump: 0.1}
+  bait:
+    Live Shrimp: 1.4
+    Finger Mullet: 0.9
+    Soft Plastic: 1.3
+    Topwater: 1.1
+    Gold Spoon: 1.0
+
+black_drum:
+  base: 0.85
+  portrait: black_drum
+  size_inches: {min: 14, max: 40, mode: 22}
+  temp_curve:
+    - [45, 0.40]
+    - [55, 0.70]
+    - [65, 1.00]
+    - [74, 1.20]
+    - [82, 1.10]
+    - [90, 0.80]
+    - [96, 0.40]
+  time: {night: 1.0, dawn: 1.1, day: 1.0, dusk: 1.1}
+  tide: {incoming: 1.1, outgoing: 1.0, slack: 1.0}
+  habitat:
+    dock: 1.4
+    oyster: 1.3
+    channel: 1.1
+    flat: 1.0
+    mangrove: 1.0
+    pothole: 0.9
+    inlet: 0.9
+    open: 0.7
+  pressure_sensitivity: 0.5
+  moon_bonus: 0.12
+  season: {summer: 0.9, spring: 1.2, fall: 1.0, winter: 1.1}
+  fight: {stamina: 0.6, strength: 0.7, run_freq: 0.2, structure_seek: 0.3, jump: 0.0}
+  bait:
+    Live Shrimp: 1.5
+    Finger Mullet: 0.8
+    Soft Plastic: 0.7
+    Topwater: 0.4
+    Gold Spoon: 0.9
+
+ladyfish:
+  base: 0.8
+  portrait: ladyfish
+  size_inches: {min: 10, max: 24, mode: 15}
+  temp_curve:
+    - [55, 0.30]
+    - [65, 0.80]
+    - [74, 1.20]
+    - [82, 1.30]
+    - [90, 1.00]
+    - [96, 0.60]
+  time: {night: 1.0, dawn: 1.3, day: 1.0, dusk: 1.3}
+  tide: {incoming: 1.2, outgoing: 1.2, slack: 0.8}
+  habitat:
+    channel: 1.3
+    inlet: 1.3
+    open: 1.2
+    dock: 1.1
+    flat: 1.0
+    mangrove: 0.9
+    oyster: 0.9
+    pothole: 0.9
+  pressure_sensitivity: 0.5
+  moon_bonus: 0.15
+  season: {summer: 1.2, spring: 1.0, fall: 1.0, winter: 0.7}
+  fight: {stamina: 0.5, strength: 0.35, run_freq: 0.7, structure_seek: 0.1, jump: 0.6}
+  bait:
+    Live Shrimp: 1.2
+    Finger Mullet: 1.0
+    Soft Plastic: 1.2
+    Topwater: 1.0
+    Gold Spoon: 1.1
+
+jack_crevalle:
+  base: 0.85
+  portrait: jack_crevalle
+  size_inches: {min: 12, max: 34, mode: 20}
+  temp_curve:
+    - [58, 0.20]
+    - [68, 0.70]
+    - [76, 1.10]
+    - [84, 1.40]
+    - [90, 1.20]
+    - [96, 0.70]
+  time: {night: 0.8, dawn: 1.4, day: 1.1, dusk: 1.4}
+  tide: {incoming: 1.2, outgoing: 1.2, slack: 0.7}
+  habitat:
+    inlet: 1.4
+    channel: 1.3
+    open: 1.3
+    dock: 1.1
+    mangrove: 1.0
+    flat: 0.9
+    oyster: 0.9
+    pothole: 0.8
+  pressure_sensitivity: 0.7
+  moon_bonus: 0.15
+  season: {summer: 1.3, spring: 1.0, fall: 1.0, winter: 0.6}
+  fight: {stamina: 0.95, strength: 0.85, run_freq: 0.9, structure_seek: 0.2, jump: 0.1}
+  bait:
+    Live Shrimp: 0.9
+    Finger Mullet: 1.3
+    Soft Plastic: 1.2
+    Topwater: 1.4
+    Gold Spoon: 1.2

@@ -1,0 +1,63 @@
+# Weather / environment model settings for Mangrove Madness.
+# All temperatures in Fahrenheit, pressure in inches of mercury (inHg),
+# wind in knots. Times expressed in in-game hours/minutes.
+
+# ---- Water temperature -----------------------------------------------------
+# baseline: seasonal mean surface temp for the Mosquito Lagoon / New Smyrna area.
+# diurnal_swing: peak-to-mean amplitude of the daily warm/cool cycle.
+# weather_offset: how much heavy cloud / frontal passage cools the water.
+water_temp:
+  season_baseline:
+    summer: 82.0
+    spring: 72.0
+    fall: 74.0
+    winter: 60.0
+  diurnal_swing: 3.0        # +/- degrees over a day, warmest ~15:00
+  cloud_cooling: 1.5        # max degrees pulled down by full overcast
+  front_cooling: 2.5        # extra cooling behind a passing front
+
+# ---- Tide ------------------------------------------------------------------
+tide:
+  period_hours: 6.0         # in-game hours per full tide cycle
+  slack_threshold: 0.18     # |derivative| below this reads as "slack"
+  strength_min: 0.7
+  strength_max: 1.5
+
+# ---- Barometric pressure & frontal systems ---------------------------------
+# Pressure normally wanders inside a tight band. Periodically a front rolls
+# through: pressure FALLS over several hours (the golden feeding window), the
+# front passes, then pressure RISES sharply into a "bluebird" high that decays
+# slowly over half a day to two days (the lockjaw hangover).
+pressure:
+  band_low: 29.8
+  band_high: 30.2
+  baseline: 30.0
+  drift_amplitude: 0.06     # gentle fair-weather wander inside the band
+  fronts:
+    first_after_hours: [8, 20]     # first front lands in this window
+    interval_hours: [24, 72]       # gap between successive fronts
+    fall_hours: [5, 10]            # duration of the falling golden window
+    rise_hours: [2, 4]            # sharp frontal passage / pressure spike
+    high_decay_hours: [12, 48]     # bluebird-high lockjaw decay
+    low_inhg: 29.72                # trough at the bottom of the fall
+    high_inhg: 30.28               # crest just behind the front
+  trend_epsilon: 0.010      # inHg change over the sample window to read a trend
+
+# ---- Wind ------------------------------------------------------------------
+wind:
+  speed_min: 3.0
+  speed_max: 16.0
+  front_gust: 12.0          # extra knots added during frontal passage
+  directions: [N, NE, E, SE, S, SW, W, NW]
+
+# ---- Cloud / rain ----------------------------------------------------------
+cloud:
+  fair_max: 0.35            # cloud ceiling on fair-weather days
+  front_min: 0.6            # cloud floor while a front is passing
+rain:
+  front_chance: 0.6         # probability rain accompanies a frontal passage
+
+# ---- Moon ------------------------------------------------------------------
+moon:
+  synodic_days: 29.53
+  start_phase: 0.15         # initial phase offset (0/1 new, 0.5 full)

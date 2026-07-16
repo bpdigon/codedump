@@ -1,0 +1,24 @@
+# Core game / simulation settings for Mangrove Madness.
+# time_scale_real_min_per_day: how many REAL minutes elapse per in-game day.
+#   12 => 12 real minutes == 1 in-game day (1440 game minutes).
+time_scale_real_min_per_day: 12
+
+# Fixed simulation timestep (seconds of real time per sim tick).
+dt_sim: 0.05
+
+# base time-to-bite, in in-game minutes when total activity == 1.0.
+base_ttb: 25
+
+# Minimum terminal size; degrade gracefully below this.
+min_cols: 100
+min_rows: 30
+
+# null => random seed each launch.
+seed: null
+
+# Default season (summer | spring | fall | winter).
+season: summer
+
+# Scrolling viewport dimensions (tiles). Leave rows for the HUD.
+viewport_cols: 90
+viewport_rows: 24
