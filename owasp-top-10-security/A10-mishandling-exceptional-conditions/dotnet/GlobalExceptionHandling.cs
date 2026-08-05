@@ -69,6 +69,10 @@ public sealed class FailClosedPermissionService(
 
             return await backend.CheckAsync(userId, resource, timeout.Token);
         }
+        // Filter semantics: if the CALLER cancelled (request aborted), let the
+        // cancellation propagate — there is nothing to authorize. If OUR
+        // 2-second timeout fired (OCE but ct not cancelled), or any other
+        // failure occurred, fall through to deny.
         catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
         {
             // Evaluation failed -> DENY, loudly. Availability of a feature is

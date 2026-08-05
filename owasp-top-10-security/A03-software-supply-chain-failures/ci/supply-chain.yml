@@ -17,7 +17,9 @@ jobs:
     defaults: { run: { working-directory: web } }
     steps:
       # Pin actions to a full commit SHA — a tag like @v4 is mutable and a
-      # compromised action repo can re-point it.
+      # compromised action repo can re-point it. (SHAs below are illustrative:
+      # resolve the current SHA for a tag yourself via the action repo's
+      # releases page, and let Dependabot bump the pin + comment together.)
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0

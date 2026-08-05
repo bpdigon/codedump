@@ -7,7 +7,7 @@
  * short: grep for [innerHTML], bypassSecurityTrust, nativeElement, and
  * document.* usage.
  */
-import { Component, ElementRef, inject, viewChild } from '@angular/core';
+import { Component, ElementRef, inject, SecurityContext, viewChild } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
@@ -27,6 +27,9 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
     <a [href]="profileUrl">Profile</a>
     <!-- Angular sanitizes URL contexts: javascript:alert(1) becomes
          "unsafe:javascript:alert(1)" and is inert. -->
+
+    <!-- Target for the imperative examples below. -->
+    <div #container></div>
   `,
 })
 export class XssDemoComponent {
@@ -58,7 +61,7 @@ export class XssDemoComponent {
 
   // If you must set HTML imperatively, sanitize explicitly first:
   renderSanitized(userInput: string): void {
-    const clean = this.sanitizer.sanitize(1 /* SecurityContext.HTML */, userInput);
+    const clean = this.sanitizer.sanitize(SecurityContext.HTML, userInput);
     this.container()!.nativeElement.innerHTML = clean ?? '';
   }
 }

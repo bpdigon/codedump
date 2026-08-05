@@ -11,13 +11,16 @@ import {
   HttpInterceptorFn,
   HttpRequest,
 } from '@angular/common/http';
-import { inject } from '@angular/core';
-import { retry, throwError, timer } from 'rxjs';
-import { NotificationService } from './notification.service';
+import { catchError, retry, throwError, timer } from 'rxjs';
+
+/** Shape components receive — never the raw server error body. */
+export interface UiError {
+  status: number;
+  title: string;
+  correlationId?: string;
+}
 
 export const httpErrorInterceptor: HttpInterceptorFn = (req, next) => {
-  const notify = inject(NotificationService);
-
   return next(req).pipe(
     // Bounded retry with exponential backoff + jitter, and ONLY for
     // idempotent requests on transient failures. Retrying POSTs can
@@ -29,11 +32,19 @@ export const httpErrorInterceptor: HttpInterceptorFn = (req, next) => {
           ? timer(2 ** retryCount * 300 + Math.random() * 200)
           : throwError(() => error),
     }),
-    // Note: rethrow after mapping so callers can still branch on status.
+    // catchError AFTER retry, so mapping doesn't swallow retryable errors.
     // Central mapping happens here; components never parse raw errors.
-    // (catchError intentionally after retry — don't swallow before retrying.)
-    // eslint-disable-next-line arrow-body-style
-    (source) => source,
+    catchError((error: HttpErrorResponse) => throwError((): UiError => ({
+      status: error.status,
+      // Only whitelisted ProblemDetails fields surface to the UI — never
+      // `detail`, stacks, or raw bodies (see rules below).
+      title: typeof error.error?.title === 'string'
+        ? error.error.title
+        : 'Something went wrong.',
+      correlationId: typeof error.error?.correlationId === 'string'
+        ? error.error.correlationId
+        : undefined,
+    }))),
   );
 };
 

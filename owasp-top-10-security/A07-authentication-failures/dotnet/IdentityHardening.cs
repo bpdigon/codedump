@@ -1,6 +1,8 @@
 // A07:2025 Authentication Failures — hardening ASP.NET Core Identity.
 
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
 namespace OwaspExamples.A07;
 
@@ -90,5 +92,5 @@ public interface IBreachCorpus { Task<bool> IsBreachedAsync(string password); }
 //   - Log every failure and lockout with user + IP (see A09) so credential
 //     stuffing is visible while it happens.
 // ---------------------------------------------------------------------------
-public sealed class AuthDbContext : IdentityDbContextStub; // placeholder for example compile-shape
-public class IdentityDbContextStub;
+public sealed class AuthDbContext(DbContextOptions<AuthDbContext> options)
+    : IdentityDbContext<IdentityUser>(options);

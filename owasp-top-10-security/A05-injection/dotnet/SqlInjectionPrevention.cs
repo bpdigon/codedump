@@ -37,7 +37,7 @@ public sealed class ProductQueries(AppDbContext db, IDbConnection conn)
     // -----------------------------------------------------------------------
     public Task<List<Product>> SearchInterpolated(string searchTerm) =>
         db.Products
-          .FromSql($"SELECT * FROM Products WHERE Name LIKE '%' + {searchTerm} + '%'")
+          .FromSql($"SELECT * FROM Products WHERE Name LIKE {"%" + Escape(searchTerm) + "%"}")
           .ToListAsync();
 
     // -----------------------------------------------------------------------
@@ -78,14 +78,15 @@ public sealed class ProductQueries(AppDbContext db, IDbConnection conn)
             ["price"] = "Price",
         };
 
-    public Task<List<ProductDto>> ListSorted(string sortKey, bool desc)
+    public async Task<List<ProductDto>> ListSorted(string sortKey, bool desc)
     {
         if (!SortColumns.TryGetValue(sortKey, out var column))
             throw new ArgumentException("Unsupported sort key.", nameof(sortKey));
 
         // 'column' is now a server-chosen constant, safe to place in SQL text.
         var sql = $"SELECT Id, Name, Price FROM Products ORDER BY {column} {(desc ? "DESC" : "ASC")}";
-        return conn.QueryAsync<ProductDto>(sql).ContinueWith(t => t.Result.ToList());
+        var rows = await conn.QueryAsync<ProductDto>(sql);
+        return rows.ToList();
     }
 
     // LIKE wildcards are data-level injection: user input containing % or _
